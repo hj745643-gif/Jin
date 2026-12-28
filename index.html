@@ -138,6 +138,20 @@ body {
   font-weight: 600;
 }
 
+.hero-edition {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 3px 11px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--accent-dark);
+  background: var(--surface);
+  border: 1.5px dashed var(--border);
+  border-radius: 999px;
+}
+
+@media (prefers-color-scheme: dark) { .hero-edition { color: var(--accent-3); } }
+
 .cat-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -793,6 +807,7 @@ body {
       <div class="hero-badge">🎤 말로 맞히는 의인화 퀴즈</div>
       <h1>누구게? 말로 맞혀!</h1>
       <p>옷·머리·분위기만 보고 과일이나 과자를 소리 내어 외쳐 보세요!</p>
+      <div class="hero-edition">✨ 실사 화보 · 시각 은유 · 말장난 에디션 v2 ✨</div>
     </div>
 
     <div class="cat-grid" id="cat-grid"></div>
@@ -940,28 +955,28 @@ body {
 
   var ITEMS = [
     // ---- 🍓 과일 (10) ----
-    { id: "watermelon", cat: "fruit", name: "수박", aliases: ["수박화채"], img: "assets/fruit_watermelon.jpg", chosung: "ㅅㅂ", tags: "#초록줄무늬 #핑크폴로 #까만단추씨" },
-    { id: "strawberry", cat: "fruit", name: "딸기", aliases: ["딸기우유", "딸기잼"], img: "assets/fruit_strawberry.jpg", chosung: "ㄸㄱ", tags: "#빨간물방울니트 #초록베레모 #윙크브이" },
-    { id: "banana", cat: "fruit", name: "바나나", aliases: ["바나나우유"], img: "assets/fruit_banana.jpg", chosung: "ㅂㄴㄴ", tags: "#버터옐로후드 #밀크빛머리 #손주머니" },
-    { id: "apple", cat: "fruit", name: "사과", aliases: [], img: "assets/fruit_apple.jpg", chosung: "ㅅㄱ", tags: "#빨간포니테일 #초록리본 #자신만만" },
-    { id: "grape", cat: "fruit", name: "포도", aliases: ["청포도", "샤인머스켓", "샤인머스캣"], img: "assets/fruit_grape.jpg", chosung: "ㅍㄷ", tags: "#보랏빛웨이브 #퍼프소매 #진주핀" },
-    { id: "lemon", cat: "fruit", name: "레몬", aliases: ["레몬즙"], img: "assets/fruit_lemon.jpg", chosung: "ㄹㅁ", tags: "#레몬옐로셔츠 #흰티 #브이사인" },
-    { id: "peach", cat: "fruit", name: "복숭아", aliases: ["복숭아우유", "황도"], img: "assets/fruit_peach.jpg", chosung: "ㅂㅅㅇ", tags: "#복숭아빛웨이브 #말랑가디건 #핑크리본" },
-    { id: "kiwi", cat: "fruit", name: "키위", aliases: ["골드키위", "그린키위"], img: "assets/fruit_kiwi.jpg", chosung: "ㅋㅇ", tags: "#갈색니트 #초록셔츠 #새콤미소" },
-    { id: "mango", cat: "fruit", name: "망고", aliases: ["애플망고"], img: "assets/fruit_mango.jpg", chosung: "ㅁㄱ", tags: "#주황머리 #망고셔츠 #코랄카라" },
-    { id: "cherry", cat: "fruit", name: "체리", aliases: [], img: "assets/fruit_cherry.jpg", chosung: "ㅊㄹ", tags: "#트윈테일 #새틴블라우스 #장난기윙크" },
+    { id: "watermelon", cat: "fruit", name: "수박", aliases: ["수박화채"], img: "assets/fruit_watermelon.jpg", chosung: "ㅅㅂ", tags: "#초록줄무늬가디건 #빨간탑 #까만물방울단추" },
+    { id: "strawberry", cat: "fruit", name: "딸기", aliases: ["딸기우유", "딸기잼"], img: "assets/fruit_strawberry.jpg", chosung: "ㄸㄱ", tags: "#금빛씨알주근깨 #초록별깃 #글로시베리립" },
+    { id: "banana", cat: "fruit", name: "바나나", aliases: ["바나나우유"], img: "assets/fruit_banana.jpg", chosung: "ㅂㄴㄴ", tags: "#껍질처럼벌어진옐로코트 #버터크림터틀 #블론드머리" },
+    { id: "apple", cat: "fruit", name: "사과", aliases: [], img: "assets/fruit_apple.jpg", chosung: "ㅅㄱ", tags: "#두손모아죄송 #사과합니다 #빨간새틴" },
+    { id: "grape", cat: "fruit", name: "포도", aliases: ["청포도", "샤인머스켓", "샤인머스캣"], img: "assets/fruit_grape.jpg", chosung: "ㅍㄷ", tags: "#알알이포도핀 #로우번업두 #올리브숄" },
+    { id: "lemon", cat: "fruit", name: "레몬", aliases: ["레몬즙"], img: "assets/fruit_lemon.jpg", chosung: "ㄹㅁ", tags: "#아이셔표정 #찡긋 #레몬옐로" },
+    { id: "peach", cat: "fruit", name: "복숭아", aliases: ["복숭아우유", "황도"], img: "assets/fruit_peach.jpg", chosung: "ㅂㅅㅇ", tags: "#복슬복슬모헤어 #핑크빛역광 #발그레볼" },
+    { id: "kiwi", cat: "fruit", name: "키위", aliases: ["골드키위", "그린키위"], img: "assets/fruit_kiwi.jpg", chosung: "ㅋㅇ", tags: "#갈색무스탕 #라임셔츠 #점박이타이" },
+    { id: "mango", cat: "fruit", name: "망고", aliases: ["애플망고"], img: "assets/fruit_mango.jpg", chosung: "ㅁㄱ", tags: "#망고실크드레스 #황금빛햇살 #야자잎그림자" },
+    { id: "cherry", cat: "fruit", name: "체리", aliases: [], img: "assets/fruit_cherry.jpg", chosung: "ㅊㄹ", tags: "#쌍둥이투샷 #하나로묶인머리 #체리레드" },
 
     // ---- 🍪 과자 (10) ----
-    { id: "chocopie", cat: "snack", name: "초코파이", aliases: [], img: "assets/snack_chocopie.jpg", chosung: "ㅊㅋㅍㅇ", tags: "#코코아보브 #마시멜로코트 #볼따구" },
-    { id: "saewookang", cat: "snack", name: "새우깡", aliases: ["새우깽", "매운새우깡"], img: "assets/snack_saewookang.jpg", chosung: "ㅅㅇㄲ", tags: "#산호빛삐죽머리 #트랙자켓 #씩씩주먹" },
-    { id: "pokachip", cat: "snack", name: "포카칩", aliases: ["포카칩어니언", "포카칩오리지널"], img: "assets/snack_pokachip.jpg", chosung: "ㅍㅋㅊ", tags: "#골든웨이브 #주름셔츠 #무심한미소" },
-    { id: "oreo", cat: "snack", name: "오레오", aliases: ["오레오쿠키"], img: "assets/snack_oreo.jpg", chosung: "ㅇㄹㅇ", tags: "#흑백슬릭 #블랙자켓 #흰머리띠" },
-    { id: "ppeppero", cat: "snack", name: "빼빼로", aliases: ["누드빼빼로", "빼빼로아몬드"], img: "assets/snack_ppeppero.jpg", chosung: "ㅃㅃㄹ", tags: "#긴생머리 #레드롱코트 #하얀터틀" },
-    { id: "homerunball", cat: "snack", name: "홈런볼", aliases: ["홈런볼초코"], img: "assets/snack_homerunball.jpg", chosung: "ㅎㄹㅂ", tags: "#화이트캡 #레드스트라이프 #둥근볼살" },
-    { id: "kkobukchip", cat: "snack", name: "꼬북칩", aliases: ["꼬북칩콘스프"], img: "assets/snack_kkobukchip.jpg", chosung: "ㄲㅂㅊ", tags: "#세이지후드 #물결주름 #나른미소" },
-    { id: "bananakick", cat: "snack", name: "바나나킥", aliases: ["바나나킥어니언"], img: "assets/snack_bananakick.jpg", chosung: "ㅂㄴㄴㅋ", tags: "#옐로우저지 #화이트스트라이프 #질주기세" },
-    { id: "honeybutterchip", cat: "snack", name: "허니버터칩", aliases: ["허니버터칲", "꿀버터칩"], img: "assets/snack_honeybutterchip.jpg", chosung: "ㅎㄴㅂㅌㅊ", tags: "#허니블론드 #버터빛가디건 #달콤미소" },
-    { id: "kancho", cat: "snack", name: "칸쵸", aliases: ["깐쵸", "칸쵸초코"], img: "assets/snack_kancho.jpg", chosung: "ㅋㅊ", tags: "#코코아다발 #브라운조끼 #쑥스러운손" }
+    { id: "chocopie", cat: "snack", name: "초코파이", aliases: [], img: "assets/snack_chocopie.jpg", chosung: "ㅊㅋㅍㅇ", tags: "#따뜻한포옹 #情 #흑백흑" },
+    { id: "saewookang", cat: "snack", name: "새우깡", aliases: ["새우깽", "매운새우깡"], img: "assets/snack_saewookang.jpg", chosung: "ㅅㅇㄲ", tags: "#산호빛삐죽꼬리 #사선골지니트 #소금알갱이" },
+    { id: "pokachip", cat: "snack", name: "포카칩", aliases: ["포카칩어니언", "포카칩오리지널"], img: "assets/snack_pokachip.jpg", chosung: "ㅍㅋㅊ", tags: "#종이처럼얇은주름 #민트배경 #오간자셔츠" },
+    { id: "oreo", cat: "snack", name: "오레오", aliases: ["오레오쿠키"], img: "assets/snack_oreo.jpg", chosung: "ㅇㄹㅇ", tags: "#흑백대칭 #검정단발 #하얀골지터틀" },
+    { id: "ppeppero", cat: "snack", name: "빼빼로", aliases: ["누드빼빼로", "빼빼로아몬드"], img: "assets/snack_ppeppero.jpg", chosung: "ㅃㅃㄹ", tags: "#홀쭉실루엣 #초코터틀 #비스킷베이지팬츠" },
+    { id: "homerunball", cat: "snack", name: "홈런볼", aliases: ["홈런볼초코"], img: "assets/snack_homerunball.jpg", chosung: "ㅎㄹㅂ", tags: "#야구장윙크 #둥근퀼팅재킷 #빨간스티치" },
+    { id: "kkobukchip", cat: "snack", name: "꼬북칩", aliases: ["꼬북칩콘스프"], img: "assets/snack_kkobukchip.jpg", chosung: "ㄲㅂㅊ", tags: "#거북등헥사곤퀼팅 #네겹물결카라 #나른미소" },
+    { id: "bananakick", cat: "snack", name: "바나나킥", aliases: ["바나나킥어니언"], img: "assets/snack_bananakick.jpg", chosung: "ㅂㄴㄴㅋ", tags: "#하이킥 #노란저지 #말장난" },
+    { id: "honeybutterchip", cat: "snack", name: "허니버터칩", aliases: ["허니버터칲", "꿀버터칩"], img: "assets/snack_honeybutterchip.jpg", chosung: "ㅎㄴㅂㅌㅊ", tags: "#꿀빛실크 #버터카시미어터틀 #황금빛보케" },
+    { id: "kancho", cat: "snack", name: "칸쵸", aliases: ["깐쵸", "칸쵸초코"], img: "assets/snack_kancho.jpg", chosung: "ㅋㅊ", tags: "#볼따구커플 #초코단추니트 #어깨맞대기" }
   ];
 
   var PACES = {
