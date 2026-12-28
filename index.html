@@ -158,6 +158,20 @@ body {
   gap: 10px;
 }
 
+/* 5개 주제(홀수)일 때 마지막 카드는 다른 카드와 같은 크기로 가운데 정렬 */
+.cat-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(50% - 5px);
+}
+
+@media (min-width: 620px) {
+  .cat-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .cat-card { grid-column: span 2; }
+  .cat-card:last-child:nth-child(odd) { grid-column: 4 / span 2; width: auto; justify-self: stretch; }
+  .cat-card:nth-child(4) { grid-column: 2 / span 2; }
+}
+
 .cat-card {
   appearance: none;
   background: var(--surface);
@@ -165,7 +179,7 @@ body {
   border: 2.5px solid var(--border);
   border-radius: 20px;
   box-shadow: var(--shadow);
-  padding: 14px 10px 13px;
+  padding: 14px 8px 13px;
   text-align: center;
   cursor: pointer;
   display: flex;
@@ -181,7 +195,7 @@ body {
 
 .cat-emoji { font-size: 48px; line-height: 1; }
 
-.cat-name { font-family: "Jua", "Pretendard Variable", sans-serif; font-weight: 400; font-size: 25px; line-height: 1.1; }
+.cat-name { font-family: "Jua", "Pretendard Variable", sans-serif; font-weight: 400; font-size: clamp(20px, 5.8vw, 25px); line-height: 1.1; white-space: nowrap; }
 
 .cat-remain {
   font-size: 12px;
@@ -853,8 +867,8 @@ body {
     <div class="hero">
       <div class="hero-badge">🎤 말로 맞히는 의인화 퀴즈</div>
       <h1>누구게? 말로 맞혀!</h1>
-      <p>옷·머리·분위기만 보고 과일이나 과자를 소리 내어 외쳐 보세요!</p>
-      <div class="hero-edition">✨ 실사 화보 · 시각 은유 · 말장난 에디션 v2 ✨</div>
+      <p>옷·머리·분위기만 보고 아이스크림·라면·음료·과일·과자를 소리 내어 외쳐 보세요!</p>
+      <div class="hero-edition">5개 주제 · 50종 실사 화보 에디션 v3 ✨</div>
     </div>
 
     <div class="cat-grid" id="cat-grid"></div>
@@ -997,7 +1011,10 @@ body {
   // ============================================================
   var CATEGORIES = {
     fruit: { id: "fruit", name: "🍓 과일", emoji: "🍓", label: "과일", hint: "과일", short: "과일" },
-    snack: { id: "snack", name: "🍪 과자", emoji: "🍪", label: "과자", hint: "과자", short: "과자" }
+    snack: { id: "snack", name: "🍪 과자", emoji: "🍪", label: "과자", hint: "과자", short: "과자" },
+    ice: { id: "ice", name: "🍦 아이스크림", emoji: "🍦", label: "아이스크림", hint: "아이스크림", short: "아이스크림" },
+    ramen: { id: "ramen", name: "🍜 라면", emoji: "🍜", label: "라면", hint: "라면", short: "라면" },
+    drink: { id: "drink", name: "🥤 음료", emoji: "🥤", label: "음료", hint: "음료", short: "음료" }
   };
 
   var ITEMS = [
@@ -1023,7 +1040,43 @@ body {
     { id: "kkobukchip", cat: "snack", name: "꼬북칩", aliases: [], img: "assets/snack_kkobukchip.jpg", chosung: "ㄲㅂㅊ", tags: "#거북등헥사곤퀼팅 #네겹물결카라 #나른미소" },
     { id: "bananakick", cat: "snack", name: "바나나킥", aliases: [], img: "assets/snack_bananakick.jpg", chosung: "ㅂㄴㄴㅋ", tags: "#하이킥 #노란저지 #말장난" },
     { id: "honeybutterchip", cat: "snack", name: "허니버터칩", aliases: ["허니버터칲"], img: "assets/snack_honeybutterchip.jpg", chosung: "ㅎㄴㅂㅌㅊ", tags: "#꿀빛실크 #버터카시미어터틀 #황금빛보케" },
-    { id: "kancho", cat: "snack", name: "칸쵸", aliases: ["깐쵸"], img: "assets/snack_kancho.jpg", chosung: "ㅋㅊ", tags: "#볼따구커플 #초코단추니트 #어깨맞대기" }
+    { id: "kancho", cat: "snack", name: "칸쵸", aliases: ["깐쵸"], img: "assets/snack_kancho.jpg", chosung: "ㅋㅊ", tags: "#볼따구커플 #초코단추니트 #어깨맞대기" },
+
+    // ---- 🍦 아이스크림 (10) ----
+    { id: "melona", cat: "ice", name: "메로나", aliases: [], img: "assets/ice_melona.jpg", chosung: "ㅁㄹㄴ", tags: "#민트그린 #반듯한실루엣 #부드러운크림" },
+    { id: "dwaejibar", cat: "ice", name: "돼지바", aliases: [], img: "assets/ice_dwaejibar.jpg", chosung: "ㄷㅈㅂ", tags: "#초코크럼블 #빨간벨벳 #하얀속" },
+    { id: "jawsbar", cat: "ice", name: "죠스바", aliases: [], img: "assets/ice_jawsbar.jpg", chosung: "ㅈㅅㅂ", tags: "#네이비그레이 #날카로운라펠 #빨간안감" },
+    { id: "subakbar", cat: "ice", name: "수박바", aliases: [], img: "assets/ice_subakbar.jpg", chosung: "ㅅㅂㅂ", tags: "#삼각실루엣 #빨간윗옷 #라임바지" },
+    { id: "worldcon", cat: "ice", name: "월드콘", aliases: [], img: "assets/ice_worldcon.jpg", chosung: "ㅇㄷㅋ", tags: "#화이트퍼칼라 #초코라펠 #와플격자" },
+    { id: "screwbar", cat: "ice", name: "스크류바", aliases: [], img: "assets/ice_screwbar.jpg", chosung: "ㅅㅋㄹㅂ", tags: "#회오리드레스 #빨강하양 #빙글빙글" },
+    { id: "bungeossamanko", cat: "ice", name: "붕어싸만코", aliases: [], img: "assets/ice_bungeossamanko.jpg", chosung: "ㅂㅇㅆㅁㅋ", tags: "#와플베스트 #하얀크림 #팥버건디" },
+    { id: "nugabar", cat: "ice", name: "누가바", aliases: [], img: "assets/ice_nugabar.jpg", chosung: "ㄴㄱㅂ", tags: "#캐러멜베이지 #화이트실크 #미니멀" },
+    { id: "bibibig", cat: "ice", name: "비비빅", aliases: [], img: "assets/ice_bibibig.jpg", chosung: "ㅂㅂㅂ", tags: "#팥버건디니트 #아이보리쌀알 #레트로안경" },
+    { id: "ssangssangba", cat: "ice", name: "쌍쌍바", aliases: [], img: "assets/ice_ssangssangba.jpg", chosung: "ㅆㅆㅂ", tags: "#쌍둥이투샷 #다크초코수트 #둘이나란히" },
+
+    // ---- 🍜 라면 (10) ----
+    { id: "shinramen", cat: "ramen", name: "신라면", aliases: [], img: "assets/ramen_shin.jpg", chosung: "ㅅㄹㅁ", tags: "#강렬한레드 #블랙터틀넥 #매운카리스마" },
+    { id: "chapagetti", cat: "ramen", name: "짜파게티", aliases: [], img: "assets/ramen_chapagetti.jpg", chosung: "ㅉㅍㄱㅌ", tags: "#블랙블레이저 #올리브단추 #입가까만점" },
+    { id: "buldak", cat: "ramen", name: "불닭볶음면", aliases: ["불닭"], img: "assets/ramen_buldak.jpg", chosung: "ㅂㄷㅂㅇㅁ", tags: "#눈물찔끔 #양손부채질 #블랙레드" },
+    { id: "neoguri", cat: "ramen", name: "너구리", aliases: [], img: "assets/ramen_neoguri.jpg", chosung: "ㄴㄱㄹ", tags: "#줄무늬칼라 #다시마스카프 #통통미소" },
+    { id: "jinramen", cat: "ramen", name: "진라면", aliases: [], img: "assets/ramen_jinramen.jpg", chosung: "ㅈㄹㅁ", tags: "#로열블루니트 #주황셔츠 #든든기본" },
+    { id: "bibimmyeon", cat: "ramen", name: "팔도비빔면", aliases: ["비빔면"], img: "assets/ramen_bibimmyeon.jpg", chosung: "ㅍㄷㅂㅂㅁ", tags: "#코발트블루 #붉은새틴리본 #새콤달콤" },
+    { id: "ansungtangmyeon", cat: "ramen", name: "안성탕면", aliases: [], img: "assets/ramen_ansungtangmyeon.jpg", chosung: "ㅇㅅㅌㅁ", tags: "#구수한테라코타 #케이블니트 #고향감성" },
+    { id: "yukgaejang", cat: "ramen", name: "육개장사발면", aliases: ["육개장"], img: "assets/ramen_yukgaejang.jpg", chosung: "ㅇㄱㅈㅅㅂㅁ", tags: "#주황바람막이 #흰가로띠 #핑크소용돌이" },
+    { id: "samyang", cat: "ramen", name: "삼양라면", aliases: [], img: "assets/ramen_samyang.jpg", chosung: "ㅅㅇㄹㅁ", tags: "#노을오렌지 #클래식베스트 #레트로감성" },
+    { id: "chamkkae", cat: "ramen", name: "참깨라면", aliases: [], img: "assets/ramen_chamkkae.jpg", chosung: "ㅊㄲㄹㅁ", tags: "#고소한참기름빛 #계란옐로 #깨솔솔" },
+
+    // ---- 🥤 음료 (10) ----
+    { id: "americano", cat: "drink", name: "아메리카노", aliases: ["아아"], img: "assets/drink_americano.jpg", chosung: "ㅇㅁㄹㅋㄴ", tags: "#올블랙블레이저 #차가운아침 #아이스그레이" },
+    { id: "bananamilk", cat: "drink", name: "바나나우유", aliases: ["바나나맛우유", "뚱바"], img: "assets/drink_bananamilk.jpg", chosung: "ㅂㄴㄴㅇㅇ", tags: "#동글동글퍼퍼 #파스텔옐로 #초록뚜껑띠" },
+    { id: "cola", cat: "drink", name: "콜라", aliases: [], img: "assets/drink_cola.jpg", chosung: "ㅋㄹ", tags: "#캐러멜블랙 #크림슨칼라 #탄산반짝" },
+    { id: "cider", cat: "drink", name: "사이다", aliases: [], img: "assets/drink_cider.jpg", chosung: "ㅅㅇㄷ", tags: "#투명기포 #에메랄드그린 #청량웃음" },
+    { id: "milkis", cat: "drink", name: "밀키스", aliases: [], img: "assets/drink_milkis.jpg", chosung: "ㅁㅋㅅ", tags: "#밀키화이트 #스카이블루리본 #부드러운탄산" },
+    { id: "pocari", cat: "drink", name: "포카리스웨트", aliases: ["포카리"], img: "assets/drink_pocari.jpg", chosung: "ㅍㅋㄹㅅㅇㅌ", tags: "#청량바닷바람 #블루스트라이프 #하얀린넨" },
+    { id: "bacchus", cat: "drink", name: "박카스", aliases: [], img: "assets/drink_bacchus.jpg", chosung: "ㅂㅋㅅ", tags: "#로열블루재킷 #앰버셔츠 #기지개충전" },
+    { id: "chocomilk", cat: "drink", name: "초코우유", aliases: [], img: "assets/drink_chocomilk.jpg", chosung: "ㅊㅋㅇㅇ", tags: "#밀크초코니트 #크리미화이트 #포근달달" },
+    { id: "vita500", cat: "drink", name: "비타500", aliases: ["비타오백"], img: "assets/drink_vita500.jpg", chosung: "ㅂㅌ500", tags: "#비타민오렌지 #햇살광택 #상큼에너지" },
+    { id: "yujacha", cat: "drink", name: "유자차", aliases: [], img: "assets/drink_yujacha.jpg", chosung: "ㅇㅈㅊ", tags: "#허니옐로숄 #겨울창가 #따뜻한향기" }
   ];
 
   var PACES = {
@@ -1623,7 +1676,7 @@ body {
 
   function renderCategoryCards() {
     var grid = document.getElementById("cat-grid");
-    var order = ["fruit", "snack"];
+    var order = ["fruit", "snack", "ice", "ramen", "drink"];
     grid.innerHTML = order.map(function(cid) {
       var c = CATEGORIES[cid];
       var seen = getSeen(cid);
