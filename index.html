@@ -868,7 +868,7 @@ body {
       <div class="hero-badge">🎤 말로 맞히는 의인화 퀴즈</div>
       <h1>누구게? 말로 맞혀!</h1>
       <p>옷·머리·분위기만 보고 아이스크림·라면·음료·과일·과자를 소리 내어 외쳐 보세요!</p>
-      <div class="hero-edition">5개 주제 · 50종 실사 화보 에디션 v3 ✨</div>
+      <div class="hero-edition">5개 주제 · 70종 (과일 30종!) 실사 화보 에디션 v4 ✨</div>
     </div>
 
     <div class="cat-grid" id="cat-grid"></div>
@@ -896,7 +896,7 @@ body {
         <li>정답을 <b>정확히</b> 말하는 순간 <b>정답!</b> 처리되고 바로 다음 문제로 넘어가요. (“골드키위”는 키위 정답이 아니에요!)</li>
         <li><b>“힌트”</b>·<b>“패스”</b>도 말로 돼요! “초성”·“분류”·<b>“넘겨”</b>·<b>“모르겠어”</b>까지.</li>
         <li>안 들리면 <b>초성 힌트</b> · 직접 입력 · <b>정답! (+1)</b> 버튼도 돼요.</li>
-        <li>한 번 나온 캐릭터는 <b>10명 다 나올 때까지</b> 다시 안 나와요 (팀이 바뀌어도 겹침 0!).</li>
+        <li>한 번 나온 캐릭터는 <b>그 주제를 다 돌 때까지</b> 다시 안 나와요 (팀이 바뀌어도 겹침 0!).</li>
       </ol>
       <div class="voice-tip">🎤 “정답” · “힌트” · “패스” 말로 바로 조작!</div>
       <div id="voice-notice" hidden></div>
@@ -988,7 +988,7 @@ body {
           <span class="new-badge" id="best-new" hidden>NEW</span>
         </div>
       </div>
-      <div class="conquest-line" id="result-conquest">🍓 과일 정복률 0 / 10</div>
+      <div class="conquest-line" id="result-conquest">🍓 과일 정복률 0 / 30</div>
     </div>
 
     <div class="result-actions">
@@ -1018,7 +1018,7 @@ body {
   };
 
   var ITEMS = [
-    // ---- 🍓 과일 (10) ----
+    // ---- 🍓 과일 (30) ----
     { id: "watermelon", cat: "fruit", name: "수박", aliases: [], img: "assets/fruit_watermelon.jpg", chosung: "ㅅㅂ", tags: "#초록줄무늬가디건 #빨간탑 #까만물방울단추" },
     { id: "strawberry", cat: "fruit", name: "딸기", aliases: [], img: "assets/fruit_strawberry.jpg", chosung: "ㄸㄱ", tags: "#금빛씨알주근깨 #초록별깃 #글로시베리립" },
     { id: "banana", cat: "fruit", name: "바나나", aliases: [], img: "assets/fruit_banana.jpg", chosung: "ㅂㄴㄴ", tags: "#껍질처럼벌어진옐로코트 #버터크림터틀 #블론드머리" },
@@ -1029,6 +1029,26 @@ body {
     { id: "kiwi", cat: "fruit", name: "키위", aliases: [], img: "assets/fruit_kiwi.jpg", chosung: "ㅋㅇ", tags: "#갈색무스탕 #라임셔츠 #점박이타이" },
     { id: "mango", cat: "fruit", name: "망고", aliases: [], img: "assets/fruit_mango.jpg", chosung: "ㅁㄱ", tags: "#망고실크드레스 #황금빛햇살 #야자잎그림자" },
     { id: "cherry", cat: "fruit", name: "체리", aliases: [], img: "assets/fruit_cherry.jpg", chosung: "ㅊㄹ", tags: "#쌍둥이투샷 #하나로묶인머리 #체리레드" },
+    { id: "orange", cat: "fruit", name: "오렌지", aliases: [], img: "assets/fruit_orange.jpg", chosung: "ㅇㄹㅈ", tags: "#탱글주황니트 #햇살기공질감 #상큼미소" },
+    { id: "tangerine", cat: "fruit", name: "귤", aliases: [], img: "assets/fruit_tangerine.jpg", chosung: "ㄱ", tags: "#겨울이불감성 #동글주황맨투맨 #초록꼭지핀" },
+    { id: "blueberry", cat: "fruit", name: "블루베리", aliases: [], img: "assets/fruit_blueberry.jpg", chosung: "ㅂㄹㅂㄹ", tags: "#딥인디고벨벳 #뽀얀서리빛 #베레모" },
+    { id: "melon", cat: "fruit", name: "멜론", aliases: [], img: "assets/fruit_melon.jpg", chosung: "ㅁㄹ", tags: "#그물망니트 #연두실크속살 #달콤부드러움" },
+    { id: "chamoe", cat: "fruit", name: "참외", aliases: [], img: "assets/fruit_chamoe.jpg", chosung: "ㅊㅇ", tags: "#노란플리츠 #하얀세로줄 #여름햇살" },
+    { id: "pear", cat: "fruit", name: "배", aliases: [], img: "assets/fruit_pear.jpg", chosung: "ㅂ", tags: "#배감싸고웃음 #연황갈색린넨 #시원한가을" },
+    { id: "persimmon", cat: "fruit", name: "감", aliases: [], img: "assets/fruit_persimmon.jpg", chosung: "ㄱ", tags: "#짙은주황새틴 #올리브칼라 #가을여유" },
+    { id: "pomegranate", cat: "fruit", name: "석류", aliases: [], img: "assets/fruit_pomegranate.jpg", chosung: "ㅅㄹ", tags: "#루비빛비즈 #보석알알이 #매혹클러즈업" },
+    { id: "grapefruit", cat: "fruit", name: "자몽", aliases: [], img: "assets/fruit_grapefruit.jpg", chosung: "ㅈㅁ", tags: "#코랄핑크그라데이션 #쌉쌀상큼 #옆모습" },
+    { id: "lime", cat: "fruit", name: "라임", aliases: [], img: "assets/fruit_lime.jpg", chosung: "ㄹㅇ", tags: "#네온라임그린 #상큼윙크 #톡쏘는기분" },
+    { id: "pineapple", cat: "fruit", name: "파인애플", aliases: [], img: "assets/fruit_pineapple.jpg", chosung: "ㅍㅇㅇㅍ", tags: "#마름모격자니트 #초록왕관헤어 #열대카리스마" },
+    { id: "coconut", cat: "fruit", name: "코코넛", aliases: [], img: "assets/fruit_coconut.jpg", chosung: "ㅋㅋㄴ", tags: "#거친갈색트위드 #새하얀속셔츠 #휴양지무드" },
+    { id: "avocado", cat: "fruit", name: "아보카도", aliases: [], img: "assets/fruit_avocado.jpg", chosung: "ㅇㅂㅋㄷ", tags: "#짙은초록코트 #연두실크 #가운데밤색브로치" },
+    { id: "fig", cat: "fruit", name: "무화과", aliases: [], img: "assets/fruit_fig.jpg", chosung: "ㅁㅎㄱ", tags: "#자줏빛벨벳 #로즈핑크안감 #앤티크무드" },
+    { id: "plum", cat: "fruit", name: "자두", aliases: [], img: "assets/fruit_plum.jpg", chosung: "ㅈㄷ", tags: "#와인퍼플새틴 #빨간볼터치 #새초롬미소" },
+    { id: "apricot", cat: "fruit", name: "살구", aliases: [], img: "assets/fruit_apricot.jpg", chosung: "ㅅㄱ", tags: "#파스텔살구쉬폰 #봄햇살 #여리여리" },
+    { id: "dragonfruit", cat: "fruit", name: "용과", aliases: [], img: "assets/fruit_dragonfruit.jpg", chosung: "ㅇㄱ", tags: "#핫핑크비대칭깃 #순백셔츠 #검은깨도트" },
+    { id: "greengrape", cat: "fruit", name: "청포도", aliases: [], img: "assets/fruit_greengrape.jpg", chosung: "ㅊㅍㄷ", tags: "#투명연두구슬핀 #하얀린넨 #청량빛" },
+    { id: "hallabong", cat: "fruit", name: "한라봉", aliases: [], img: "assets/fruit_hallabong.jpg", chosung: "ㅎㄹㅂ", tags: "#봉긋올림머리 #주황퍼퍼자켓 #제주감성" },
+    { id: "papaya", cat: "fruit", name: "파파야", aliases: [], img: "assets/fruit_papaya.jpg", chosung: "ㅍㅍㅇ", tags: "#올리브자켓 #살몬오렌지실크 #검은진주목걸이" },
 
     // ---- 🍪 과자 (10) ----
     { id: "chocopie", cat: "snack", name: "초코파이", aliases: [], img: "assets/snack_chocopie.jpg", chosung: "ㅊㅋㅍㅇ", tags: "#따뜻한포옹 #情 #흑백흑" },
@@ -1101,10 +1121,26 @@ body {
     catch (e) { return []; }
   }
 
+  // Unbiased random integer in [0, max): crypto.getRandomValues when available, else Math.random.
+  function randInt(max) {
+    if (max <= 1) return 0;
+    try {
+      if (typeof crypto !== "undefined" && crypto.getRandomValues) {
+        var limit = Math.floor(4294967296 / max) * max;
+        var buf = new Uint32Array(1);
+        var v;
+        do { crypto.getRandomValues(buf); v = buf[0]; } while (v >= limit);
+        return v % max;
+      }
+    } catch (e) {}
+    return Math.floor(Math.random() * max);
+  }
+
+  // Full-deck Fisher-Yates shuffle (crypto-backed when available) — never groups or orders items.
   function shuffleArr(arr) {
     var a = arr.slice();
     for (var i = a.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
+      var j = randInt(i + 1);
       var t = a[i]; a[i] = a[j]; a[j] = t;
     }
     return a;
@@ -1669,7 +1705,7 @@ body {
     } else if (remain < p.count) {
       msg = c.name + " · 남은 새 문제: " + remain + "개 — 이번 판은 겹치지 않게 " + remain + "문제만 나와요!";
     } else {
-      msg = c.name + " · 남은 새 문제: " + remain + "개 (한 번 나온 문제는 10개 다 돌 때까지 안 나와요!)";
+      msg = c.name + " · 남은 새 문제: " + remain + "개 (한 번 나온 문제는 " + total + "개 다 돌 때까지 안 나와요!)";
     }
     el.textContent = msg;
   }
@@ -1691,7 +1727,7 @@ body {
         '<div class="cat-emoji" aria-hidden="true">' + c.emoji + '</div>' +
         '<div class="cat-name">' + c.label + '</div>' +
         '<div class="cat-remain">남은 새 문제: ' + remain + '개</div>' +
-        '<div class="cat-meta">10명 · 정복률 ' + seen.length + ' / 10</div>' +
+        '<div class="cat-meta">' + ids.length + '명 · 정복률 ' + seen.length + ' / ' + ids.length + '</div>' +
         '<div class="cat-dots" aria-hidden="true">' + dots + '</div>' +
         '<div class="cat-best">' + bestTxt + '</div>' +
       '</button>';
@@ -1982,8 +2018,9 @@ body {
     document.getElementById("result-comment").textContent = msg;
 
     var seen = getSeen(state.cat);
+    var catTotal = catIds(state.cat).length;
     document.getElementById("result-conquest").textContent =
-      CATEGORIES[state.cat].name + " 정복률 " + seen.length + " / 10" + (seen.length >= 10 ? " · 완전 정복! 🏆" : "");
+      CATEGORIES[state.cat].name + " 정복률 " + seen.length + " / " + catTotal + (seen.length >= catTotal ? " · 완전 정복! 🏆" : "");
 
     var list = document.getElementById("review-list");
     list.innerHTML = state.history.map(function(h) {
