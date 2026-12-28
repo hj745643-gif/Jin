@@ -165,7 +165,7 @@ body {
   border: 2.5px solid var(--border);
   border-radius: 20px;
   box-shadow: var(--shadow);
-  padding: 8px 8px 10px;
+  padding: 14px 10px 13px;
   text-align: center;
   cursor: pointer;
   display: flex;
@@ -179,25 +179,9 @@ body {
 .cat-card:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--border); }
 .cat-card.selected { background: var(--sel-bg); outline: 3px solid var(--accent); outline-offset: -5px; }
 
-.cat-thumbs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
-  width: 100%;
-}
+.cat-emoji { font-size: 48px; line-height: 1; }
 
-.cat-thumbs img {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  object-position: center 12%;
-  border: 2px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface-soft);
-  display: block;
-}
-
-.cat-name { font-family: "Jua", "Pretendard Variable", sans-serif; font-weight: 400; font-size: 21px; line-height: 1.1; }
+.cat-name { font-family: "Jua", "Pretendard Variable", sans-serif; font-weight: 400; font-size: 25px; line-height: 1.1; }
 .cat-meta { font-size: 12.5px; font-weight: 800; color: var(--ink-muted); }
 .cat-dots { display: flex; gap: 3px; flex-wrap: wrap; justify-content: center; }
 .dot { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--border); background: var(--surface-soft); }
@@ -445,6 +429,26 @@ body {
   font-weight: 700;
   padding: 8px 11px;
   line-height: 1.4;
+}
+
+.voice-tip {
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-top: -2px;
+}
+
+.voice-pill {
+  align-self: center;
+  background: var(--chip-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
 }
 
 .stage {
@@ -832,9 +836,11 @@ body {
       <ol class="how-list">
         <li>시작하면 위쪽 <b>🎤 듣는 중</b> 배지가 켜져요. 안 되면 배지를 톡 누르세요.</li>
         <li>정답을 말하는 순간 <b>정답!</b> 처리되고 바로 다음 문제로 넘어가요.</li>
+        <li><b>“힌트”</b>·<b>“패스”</b>도 말로 돼요! “초성”·“분류”·<b>“넘겨”</b>·<b>“모르겠어”</b>까지.</li>
         <li>안 들리면 <b>초성 힌트</b> · 직접 입력 · <b>정답! (+1)</b> 버튼도 돼요.</li>
         <li>매 판마다 <b>안 본 캐릭터부터</b> 새로 나와요 (같은 문제 반복 없음!).</li>
       </ol>
+      <div class="voice-tip">🎤 “정답” · “힌트” · “패스” 말로 바로 조작!</div>
       <div id="voice-notice" hidden></div>
     </div>
 
@@ -863,6 +869,8 @@ body {
       </button>
       <div class="transcript" id="transcript">들리는 말: … (정답을 말해 보세요)</div>
     </div>
+    <div class="voice-tip">🎤 “정답” · “힌트” · “패스” 말로 바로 조작!</div>
+    <div class="voice-pill" id="voice-pill" role="status" aria-live="polite" hidden></div>
     <div class="voice-banner" id="voice-banner" hidden></div>
 
     <div class="stage" id="stage">
@@ -898,7 +906,7 @@ body {
     <div class="feedback-line" id="feedback-line"></div>
 
     <button type="button" class="btn-correct" id="btn-correct">정답! (+1)</button>
-    <div class="note-line">말로 맞히면 자동 +1! 버튼은 말이 안 될 때만 눌러 주세요.</div>
+    <div class="note-line">말로 정답 · “힌트” · “패스”까지 자동! 버튼은 말이 안 될 때만 눌러 주세요.</div>
   </section>
 
   <!-- ================= RESULT SCREEN ================= -->
@@ -943,14 +951,8 @@ body {
   // 1. DATA
   // ============================================================
   var CATEGORIES = {
-    fruit: {
-      id: "fruit", name: "🍓 과일", hint: "과일", short: "과일",
-      thumb: ["assets/fruit_watermelon.jpg", "assets/fruit_strawberry.jpg", "assets/fruit_cherry.jpg"]
-    },
-    snack: {
-      id: "snack", name: "🍪 과자", hint: "과자", short: "과자",
-      thumb: ["assets/snack_chocopie.jpg", "assets/snack_oreo.jpg", "assets/snack_homerunball.jpg"]
-    }
+    fruit: { id: "fruit", name: "🍓 과일", emoji: "🍓", label: "과일", hint: "과일", short: "과일" },
+    snack: { id: "snack", name: "🍪 과자", emoji: "🍪", label: "과자", hint: "과자", short: "과자" }
   };
 
   var ITEMS = [
@@ -1058,6 +1060,8 @@ body {
     running: false,
     history: [],
     heardText: "",
+    hintCatShown: false,
+    hintChosungShown: false,
     lastReason: "done"
   };
 
@@ -1202,6 +1206,25 @@ body {
   var restartTimer = null;
   var netErrors = 0;
   var voicePref = lsGet(KEY + "voice") !== "off";
+  var lastHintVoiceAt = 0;
+  var pillTimer = null;
+  var PASS_COMMANDS = ["패스", "스킵", "넘겨", "넘어가", "다음문제", "모르겠어", "모르겠다", "포기"];
+  var HINT_COMMANDS = ["분류힌트", "분류", "초성힌트", "초성", "힌트줘", "힌트"];
+
+  function showVoicePill(text) {
+    var el = document.getElementById("voice-pill");
+    if (!el) return;
+    el.textContent = text;
+    el.hidden = false;
+    clearTimeout(pillTimer);
+    pillTimer = setTimeout(function() { el.hidden = true; }, 1500);
+  }
+
+  function hideVoicePill() {
+    clearTimeout(pillTimer);
+    var el = document.getElementById("voice-pill");
+    if (el) { el.hidden = true; el.textContent = ""; }
+  }
 
   function setMicState(mode) {
     var el = document.getElementById("mic-badge");
@@ -1320,9 +1343,10 @@ body {
     lsSet(KEY + "voice", "off");
     wantListen = false;
     clearTimeout(restartTimer);
-    if (sr) { try { sr.onend = null; sr.abort(); } catch (e) {} }
+    if (sr) { try { sr.onresult = null; sr.onend = null; sr.abort(); } catch (e) {} }
     sr = null;
     listening = false;
+    hideVoicePill();
     setMicState(srSupported ? "off" : "unsupported");
     setTranscript("");
   }
@@ -1330,15 +1354,16 @@ body {
   function killRecognition() {
     wantListen = false;
     clearTimeout(restartTimer);
-    if (sr) { try { sr.onend = null; sr.abort(); } catch (e) {} }
+    if (sr) { try { sr.onresult = null; sr.onend = null; sr.abort(); } catch (e) {} }
     sr = null;
     listening = false;
+    hideVoicePill();
   }
 
   // Debounced restart after a correct/skip stamp so the same spoken word never hits the next question
   function interruptRecognition(delay) {
     clearTimeout(restartTimer);
-    if (sr) { try { sr.onend = null; sr.abort(); } catch (e) {} }
+    if (sr) { try { sr.onresult = null; sr.onend = null; sr.abort(); } catch (e) {} }
     sr = null;
     listening = false;
     if (wantListen && !micBlocked && srSupported) {
@@ -1373,11 +1398,39 @@ body {
     if (!state.running || state.locked || !cands.length) return;
     var item = state.deck[state.idx];
     if (!item) return;
+    // 1) A real answer always wins over voice commands.
     var hit = findMatch(cands, item);
     if (hit) {
       state.heardText = hit;
       markCorrect("voice");
-    } else if (interim) {
+      return;
+    }
+    // 2) Voice commands: 패스 / 힌트 (only when not an answer and not locked).
+    var action = findVoiceAction(cands);
+    if (action) {
+      if (action.type === "pass") {
+        state.heardText = action.word;
+        showVoicePill("🎤 “" + action.word + "” 들었어요!");
+        markSkip("voice"); // locks + debounces recognition via showStamp()
+        return;
+      }
+      if (action.type === "hint") {
+        var now = Date.now();
+        if (now - lastHintVoiceAt < 1500) return; // interim results must not trigger twice
+        lastHintVoiceAt = now;
+        var revealed = false;
+        if (action.mode === "category") {
+          if (!state.hintCatShown) revealed = showCategoryHint();
+        } else if (!state.hintChosungShown) {
+          revealed = showChosungHint();
+        } else if (!state.hintCatShown) {
+          revealed = showCategoryHint();
+        }
+        if (revealed) showVoicePill("🎤 “" + action.word + "” 들었어요!");
+        return;
+      }
+    }
+    if (interim) {
       // keep the live transcript visible even mid-sentence
       setTranscript(interim.trim());
     }
@@ -1407,6 +1460,32 @@ body {
     return findMatch(texts, item) !== null;
   }
 
+  // Voice shortcut commands (checked only after the real answer misses)
+  function findVoiceAction(texts) {
+    for (var i = 0; i < texts.length; i++) {
+      var t = normalize(texts[i]);
+      if (!t) continue;
+      // 패스 commands
+      for (var p = 0; p < PASS_COMMANDS.length; p++) {
+        var pc = normalize(PASS_COMMANDS[p]);
+        if (pc && t.indexOf(pc) !== -1) return { type: "pass", word: PASS_COMMANDS[p] };
+      }
+      // 힌트 commands (분류 first, then 초성 / 힌트)
+      for (var h = 0; h < HINT_COMMANDS.length; h++) {
+        var hc = normalize(HINT_COMMANDS[h]);
+        if (!hc || t.indexOf(hc) === -1) continue;
+        var isCat = HINT_COMMANDS[h].indexOf("분류") !== -1;
+        var isCho = HINT_COMMANDS[h].indexOf("초성") !== -1;
+        return {
+          type: "hint",
+          word: isCat ? "분류 힌트" : (isCho ? "초성 힌트" : "힌트"),
+          mode: isCat ? "category" : "auto"
+        };
+      }
+    }
+    return null;
+  }
+
   // ============================================================
   // 8. START SCREEN RENDERING
   // ============================================================
@@ -1421,13 +1500,10 @@ body {
       var dots = ids.map(function(id) {
         return '<span class="dot' + (seen.indexOf(id) !== -1 ? " on" : "") + '"></span>';
       }).join("");
-      var thumbs = c.thumb.map(function(src) {
-        return '<img src="' + src + '" alt="" loading="lazy">';
-      }).join("");
       var bestTxt = best > 0 ? ("최고 " + best + "점 · " + PACES[state.pace].label) : "아직 기록 없음";
       return '<button type="button" class="cat-card' + (state.cat === cid ? " selected" : "") + '" data-cat="' + cid + '">' +
-        '<div class="cat-thumbs">' + thumbs + '</div>' +
-        '<div class="cat-name">' + c.name + '</div>' +
+        '<div class="cat-emoji" aria-hidden="true">' + c.emoji + '</div>' +
+        '<div class="cat-name">' + c.label + '</div>' +
         '<div class="cat-meta">10명 · 정복률 ' + seen.length + ' / 10</div>' +
         '<div class="cat-dots" aria-hidden="true">' + dots + '</div>' +
         '<div class="cat-best">' + bestTxt + '</div>' +
@@ -1532,6 +1608,24 @@ body {
     updateHud();
   }
 
+  function showCategoryHint() {
+    if (state.locked || !state.running) return false;
+    var item = state.deck[state.idx];
+    if (!item) return false;
+    document.getElementById("hint-text").textContent = "분류: " + CATEGORIES[item.cat].name + " 중 하나!";
+    state.hintCatShown = true;
+    return true;
+  }
+
+  function showChosungHint() {
+    if (state.locked || !state.running) return false;
+    var item = state.deck[state.idx];
+    if (!item) return false;
+    document.getElementById("hint-text").textContent = "초성: " + item.chosung;
+    state.hintChosungShown = true;
+    return true;
+  }
+
   function renderQuestion() {
     if (!state.running) return;
     if (state.timeLeft <= 0) { finishGame("time"); return; }
@@ -1552,6 +1646,10 @@ body {
     markSeen(state.cat, item.id);
     state.heardText = "";
     state.locked = false;
+    state.hintCatShown = false;
+    state.hintChosungShown = false;
+    lastHintVoiceAt = 0;
+    hideVoicePill();
 
     var img = document.getElementById("char-img");
     img.src = item.img;
@@ -1581,7 +1679,7 @@ body {
     document.getElementById("stamp-sub").textContent = item.name;
     document.getElementById("stamp-tags").textContent = item.tags;
     var heardEl = document.getElementById("stamp-heard");
-    if (kind === "ok" && state.heardText) heardEl.textContent = "🎤 “" + state.heardText + "” 들었어요!";
+    if (state.heardText) heardEl.textContent = "🎤 “" + state.heardText + "” 들었어요!";
     else heardEl.textContent = "";
 
     var delay = kind === "ok" ? 950 : 1150;
@@ -1615,12 +1713,12 @@ body {
     showStamp("ok", item);
   }
 
-  function markSkip() {
+  function markSkip(source) {
     if (state.locked || !state.running) return;
     state.locked = true;
     var item = state.deck[state.idx];
     state.streak = 0;
-    state.history.push({ item: item, ok: false, via: "skip" });
+    state.history.push({ item: item, ok: false, via: source === "voice" ? "voice" : "skip" });
     playChime("no");
     showStamp("skip", item);
   }
@@ -1733,19 +1831,21 @@ body {
   });
 
   document.getElementById("btn-hint-1").addEventListener("click", function() {
-    if (state.locked || !state.running) return;
-    var item = state.deck[state.idx];
-    document.getElementById("hint-text").textContent = "분류: " + CATEGORIES[item.cat].name + " 중 하나!";
+    showCategoryHint();
   });
 
   document.getElementById("btn-hint-2").addEventListener("click", function() {
-    if (state.locked || !state.running) return;
-    var item = state.deck[state.idx];
-    document.getElementById("hint-text").textContent = "초성: " + item.chosung;
+    showChosungHint();
   });
 
-  document.getElementById("btn-skip").addEventListener("click", markSkip);
-  document.getElementById("btn-correct").addEventListener("click", function() { markCorrect("manual"); });
+  document.getElementById("btn-skip").addEventListener("click", function() {
+    state.heardText = "";
+    markSkip("button");
+  });
+  document.getElementById("btn-correct").addEventListener("click", function() {
+    state.heardText = "";
+    markCorrect("manual");
+  });
   document.getElementById("btn-submit").addEventListener("click", checkTyped);
   document.getElementById("answer-input").addEventListener("keydown", function(e) {
     if (e.key === "Enter") { e.preventDefault(); checkTyped(); }
@@ -1771,7 +1871,12 @@ body {
     markSeen: markSeen,
     normalize: normalize,
     findMatch: findMatch,
-    matchesItem: matchesItem
+    matchesItem: matchesItem,
+    findVoiceAction: findVoiceAction,
+    showCategoryHint: showCategoryHint,
+    showChosungHint: showChosungHint,
+    PASS_COMMANDS: PASS_COMMANDS,
+    HINT_COMMANDS: HINT_COMMANDS
   };
 
   renderPaceButtons();
