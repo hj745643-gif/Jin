@@ -182,6 +182,30 @@ body {
 .cat-emoji { font-size: 48px; line-height: 1; }
 
 .cat-name { font-family: "Jua", "Pretendard Variable", sans-serif; font-weight: 400; font-size: 25px; line-height: 1.1; }
+
+.cat-remain {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent-dark);
+  background: var(--chip-bg);
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+
+@media (prefers-color-scheme: dark) { .cat-remain { color: var(--accent-3); } }
+
+.remain-note {
+  text-align: center;
+  background: var(--chip-bg);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.35;
+}
 .cat-meta { font-size: 12.5px; font-weight: 800; color: var(--ink-muted); }
 .cat-dots { display: flex; gap: 3px; flex-wrap: wrap; justify-content: center; }
 .dot { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--border); background: var(--surface-soft); }
@@ -800,6 +824,25 @@ body {
   0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
   100% { transform: translate(var(--dx), var(--dy)) rotate(320deg); opacity: 0; }
 }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  max-width: min(92vw, 460px);
+  background: var(--ink);
+  color: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 10px 15px;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+  z-index: 80;
+  pointer-events: none;
+}
 </style>
 </head>
 <body>
@@ -815,6 +858,7 @@ body {
     </div>
 
     <div class="cat-grid" id="cat-grid"></div>
+    <div class="remain-note" id="remain-note"></div>
 
     <div class="panel">
       <div class="panel-title">
@@ -835,10 +879,10 @@ body {
       </div>
       <ol class="how-list">
         <li>시작하면 위쪽 <b>🎤 듣는 중</b> 배지가 켜져요. 안 되면 배지를 톡 누르세요.</li>
-        <li>정답을 말하는 순간 <b>정답!</b> 처리되고 바로 다음 문제로 넘어가요.</li>
+        <li>정답을 <b>정확히</b> 말하는 순간 <b>정답!</b> 처리되고 바로 다음 문제로 넘어가요. (“골드키위”는 키위 정답이 아니에요!)</li>
         <li><b>“힌트”</b>·<b>“패스”</b>도 말로 돼요! “초성”·“분류”·<b>“넘겨”</b>·<b>“모르겠어”</b>까지.</li>
         <li>안 들리면 <b>초성 힌트</b> · 직접 입력 · <b>정답! (+1)</b> 버튼도 돼요.</li>
-        <li>매 판마다 <b>안 본 캐릭터부터</b> 새로 나와요 (같은 문제 반복 없음!).</li>
+        <li>한 번 나온 캐릭터는 <b>10명 다 나올 때까지</b> 다시 안 나와요 (팀이 바뀌어도 겹침 0!).</li>
       </ol>
       <div class="voice-tip">🎤 “정답” · “힌트” · “패스” 말로 바로 조작!</div>
       <div id="voice-notice" hidden></div>
@@ -941,6 +985,7 @@ body {
     <div class="review-list" id="review-list"></div>
   </section>
 
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 </main>
 
 <script>
@@ -957,28 +1002,28 @@ body {
 
   var ITEMS = [
     // ---- 🍓 과일 (10) ----
-    { id: "watermelon", cat: "fruit", name: "수박", aliases: ["수박화채"], img: "assets/fruit_watermelon.jpg", chosung: "ㅅㅂ", tags: "#초록줄무늬가디건 #빨간탑 #까만물방울단추" },
-    { id: "strawberry", cat: "fruit", name: "딸기", aliases: ["딸기우유", "딸기잼"], img: "assets/fruit_strawberry.jpg", chosung: "ㄸㄱ", tags: "#금빛씨알주근깨 #초록별깃 #글로시베리립" },
-    { id: "banana", cat: "fruit", name: "바나나", aliases: ["바나나우유"], img: "assets/fruit_banana.jpg", chosung: "ㅂㄴㄴ", tags: "#껍질처럼벌어진옐로코트 #버터크림터틀 #블론드머리" },
+    { id: "watermelon", cat: "fruit", name: "수박", aliases: [], img: "assets/fruit_watermelon.jpg", chosung: "ㅅㅂ", tags: "#초록줄무늬가디건 #빨간탑 #까만물방울단추" },
+    { id: "strawberry", cat: "fruit", name: "딸기", aliases: [], img: "assets/fruit_strawberry.jpg", chosung: "ㄸㄱ", tags: "#금빛씨알주근깨 #초록별깃 #글로시베리립" },
+    { id: "banana", cat: "fruit", name: "바나나", aliases: [], img: "assets/fruit_banana.jpg", chosung: "ㅂㄴㄴ", tags: "#껍질처럼벌어진옐로코트 #버터크림터틀 #블론드머리" },
     { id: "apple", cat: "fruit", name: "사과", aliases: [], img: "assets/fruit_apple.jpg", chosung: "ㅅㄱ", tags: "#두손모아죄송 #사과합니다 #빨간새틴" },
-    { id: "grape", cat: "fruit", name: "포도", aliases: ["청포도", "샤인머스켓", "샤인머스캣"], img: "assets/fruit_grape.jpg", chosung: "ㅍㄷ", tags: "#알알이포도핀 #로우번업두 #올리브숄" },
-    { id: "lemon", cat: "fruit", name: "레몬", aliases: ["레몬즙"], img: "assets/fruit_lemon.jpg", chosung: "ㄹㅁ", tags: "#아이셔표정 #찡긋 #레몬옐로" },
-    { id: "peach", cat: "fruit", name: "복숭아", aliases: ["복숭아우유", "황도"], img: "assets/fruit_peach.jpg", chosung: "ㅂㅅㅇ", tags: "#복슬복슬모헤어 #핑크빛역광 #발그레볼" },
-    { id: "kiwi", cat: "fruit", name: "키위", aliases: ["골드키위", "그린키위"], img: "assets/fruit_kiwi.jpg", chosung: "ㅋㅇ", tags: "#갈색무스탕 #라임셔츠 #점박이타이" },
-    { id: "mango", cat: "fruit", name: "망고", aliases: ["애플망고"], img: "assets/fruit_mango.jpg", chosung: "ㅁㄱ", tags: "#망고실크드레스 #황금빛햇살 #야자잎그림자" },
+    { id: "grape", cat: "fruit", name: "포도", aliases: [], img: "assets/fruit_grape.jpg", chosung: "ㅍㄷ", tags: "#알알이포도핀 #로우번업두 #올리브숄" },
+    { id: "lemon", cat: "fruit", name: "레몬", aliases: [], img: "assets/fruit_lemon.jpg", chosung: "ㄹㅁ", tags: "#아이셔표정 #찡긋 #레몬옐로" },
+    { id: "peach", cat: "fruit", name: "복숭아", aliases: [], img: "assets/fruit_peach.jpg", chosung: "ㅂㅅㅇ", tags: "#복슬복슬모헤어 #핑크빛역광 #발그레볼" },
+    { id: "kiwi", cat: "fruit", name: "키위", aliases: [], img: "assets/fruit_kiwi.jpg", chosung: "ㅋㅇ", tags: "#갈색무스탕 #라임셔츠 #점박이타이" },
+    { id: "mango", cat: "fruit", name: "망고", aliases: [], img: "assets/fruit_mango.jpg", chosung: "ㅁㄱ", tags: "#망고실크드레스 #황금빛햇살 #야자잎그림자" },
     { id: "cherry", cat: "fruit", name: "체리", aliases: [], img: "assets/fruit_cherry.jpg", chosung: "ㅊㄹ", tags: "#쌍둥이투샷 #하나로묶인머리 #체리레드" },
 
     // ---- 🍪 과자 (10) ----
     { id: "chocopie", cat: "snack", name: "초코파이", aliases: [], img: "assets/snack_chocopie.jpg", chosung: "ㅊㅋㅍㅇ", tags: "#따뜻한포옹 #情 #흑백흑" },
-    { id: "saewookang", cat: "snack", name: "새우깡", aliases: ["새우깽", "매운새우깡"], img: "assets/snack_saewookang.jpg", chosung: "ㅅㅇㄲ", tags: "#산호빛삐죽꼬리 #사선골지니트 #소금알갱이" },
-    { id: "pokachip", cat: "snack", name: "포카칩", aliases: ["포카칩어니언", "포카칩오리지널"], img: "assets/snack_pokachip.jpg", chosung: "ㅍㅋㅊ", tags: "#종이처럼얇은주름 #민트배경 #오간자셔츠" },
-    { id: "oreo", cat: "snack", name: "오레오", aliases: ["오레오쿠키"], img: "assets/snack_oreo.jpg", chosung: "ㅇㄹㅇ", tags: "#흑백대칭 #검정단발 #하얀골지터틀" },
-    { id: "ppeppero", cat: "snack", name: "빼빼로", aliases: ["누드빼빼로", "빼빼로아몬드"], img: "assets/snack_ppeppero.jpg", chosung: "ㅃㅃㄹ", tags: "#홀쭉실루엣 #초코터틀 #비스킷베이지팬츠" },
-    { id: "homerunball", cat: "snack", name: "홈런볼", aliases: ["홈런볼초코"], img: "assets/snack_homerunball.jpg", chosung: "ㅎㄹㅂ", tags: "#야구장윙크 #둥근퀼팅재킷 #빨간스티치" },
-    { id: "kkobukchip", cat: "snack", name: "꼬북칩", aliases: ["꼬북칩콘스프"], img: "assets/snack_kkobukchip.jpg", chosung: "ㄲㅂㅊ", tags: "#거북등헥사곤퀼팅 #네겹물결카라 #나른미소" },
-    { id: "bananakick", cat: "snack", name: "바나나킥", aliases: ["바나나킥어니언"], img: "assets/snack_bananakick.jpg", chosung: "ㅂㄴㄴㅋ", tags: "#하이킥 #노란저지 #말장난" },
-    { id: "honeybutterchip", cat: "snack", name: "허니버터칩", aliases: ["허니버터칲", "꿀버터칩"], img: "assets/snack_honeybutterchip.jpg", chosung: "ㅎㄴㅂㅌㅊ", tags: "#꿀빛실크 #버터카시미어터틀 #황금빛보케" },
-    { id: "kancho", cat: "snack", name: "칸쵸", aliases: ["깐쵸", "칸쵸초코"], img: "assets/snack_kancho.jpg", chosung: "ㅋㅊ", tags: "#볼따구커플 #초코단추니트 #어깨맞대기" }
+    { id: "saewookang", cat: "snack", name: "새우깡", aliases: ["새우깽"], img: "assets/snack_saewookang.jpg", chosung: "ㅅㅇㄲ", tags: "#산호빛삐죽꼬리 #사선골지니트 #소금알갱이" },
+    { id: "pokachip", cat: "snack", name: "포카칩", aliases: [], img: "assets/snack_pokachip.jpg", chosung: "ㅍㅋㅊ", tags: "#종이처럼얇은주름 #민트배경 #오간자셔츠" },
+    { id: "oreo", cat: "snack", name: "오레오", aliases: [], img: "assets/snack_oreo.jpg", chosung: "ㅇㄹㅇ", tags: "#흑백대칭 #검정단발 #하얀골지터틀" },
+    { id: "ppeppero", cat: "snack", name: "빼빼로", aliases: [], img: "assets/snack_ppeppero.jpg", chosung: "ㅃㅃㄹ", tags: "#홀쭉실루엣 #초코터틀 #비스킷베이지팬츠" },
+    { id: "homerunball", cat: "snack", name: "홈런볼", aliases: [], img: "assets/snack_homerunball.jpg", chosung: "ㅎㄹㅂ", tags: "#야구장윙크 #둥근퀼팅재킷 #빨간스티치" },
+    { id: "kkobukchip", cat: "snack", name: "꼬북칩", aliases: [], img: "assets/snack_kkobukchip.jpg", chosung: "ㄲㅂㅊ", tags: "#거북등헥사곤퀼팅 #네겹물결카라 #나른미소" },
+    { id: "bananakick", cat: "snack", name: "바나나킥", aliases: [], img: "assets/snack_bananakick.jpg", chosung: "ㅂㄴㄴㅋ", tags: "#하이킥 #노란저지 #말장난" },
+    { id: "honeybutterchip", cat: "snack", name: "허니버터칩", aliases: ["허니버터칲"], img: "assets/snack_honeybutterchip.jpg", chosung: "ㅎㄴㅂㅌㅊ", tags: "#꿀빛실크 #버터카시미어터틀 #황금빛보케" },
+    { id: "kancho", cat: "snack", name: "칸쵸", aliases: ["깐쵸"], img: "assets/snack_kancho.jpg", chosung: "ㅋㅊ", tags: "#볼따구커플 #초코단추니트 #어깨맞대기" }
   ];
 
   var PACES = {
@@ -1018,11 +1063,6 @@ body {
     return true;
   }
 
-  function sameSet(a, b) {
-    if (a.length !== b.length) return false;
-    return sameArray(a.slice().sort(), b.slice().sort());
-  }
-
   function normalize(s) {
     return String(s || "").toLowerCase().replace(/[\s\-_.,!?'"`~·…()\[\]{}:;]/g, "");
   }
@@ -1031,6 +1071,22 @@ body {
     sec = Math.max(0, sec);
     var m = Math.floor(sec / 60), s = sec % 60;
     return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  var toastTimer = null;
+  function showToast(msg, ms) {
+    var el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() { el.hidden = true; }, ms || 2600);
+  }
+
+  function hideToast() {
+    clearTimeout(toastTimer);
+    var el = document.getElementById("toast");
+    if (el) { el.hidden = true; el.textContent = ""; }
   }
 
   function catIds(cat) {
@@ -1076,36 +1132,36 @@ body {
   function markSeen(cat, id) {
     var s = getSeen(cat).filter(function(x) { return x !== id; });
     s.push(id);
-    if (s.length > 10) s = s.slice(-10);
+    var max = catIds(cat).length;
+    if (s.length > max) s = s.slice(-max);
     setSeen(cat, s);
   }
 
+  var drawInfo = { reset: false, remaining: 0, remainingAfter: 0 };
+
+  // Strict exhaustion queue: an item is locked out until EVERY item in the category has been shown.
   function drawCharacters(cat, need) {
     var all = catIds(cat);
     need = Math.min(need, all.length);
-    var seen = getSeen(cat);            // oldest -> newest
+    var seen = getSeen(cat);            // exhaustion queue: shown items in this cycle (oldest -> newest)
     var prev = getLastDeck(cat);        // previous drawn deck ids (order)
 
-    // 1) unseen characters first (shuffled)
     var unseen = shuffleArr(all.filter(function(id) { return seen.indexOf(id) === -1; }));
+    drawInfo.reset = false;
+
+    // Reset ONLY when the whole pool has been shown (unseen === 0).
+    if (unseen.length === 0) {
+      setSeen(cat, []);
+      unseen = shuffleArr(all);
+      drawInfo.reset = true;
+    }
+
+    // Use ALL remaining unseen items first; never pad with already-shown items (zero repeats for the next team).
     var picked = unseen.slice(0, need);
+    drawInfo.remaining = unseen.length;
+    drawInfo.remainingAfter = unseen.length - picked.length;
 
-    // 2) only recycle when there aren't enough unseen left — oldest-seen first
-    if (picked.length < need) {
-      var pool = seen.filter(function(id) { return picked.indexOf(id) === -1; }); // oldest first
-      if (!pool.length) {
-        pool = shuffleArr(all.filter(function(id) { return picked.indexOf(id) === -1; }));
-      }
-      picked = picked.concat(pool.slice(0, need - picked.length));
-    }
-
-    // 3) never the exact same set as the previous round (for partial decks)
-    if (need < all.length && prev.length && sameSet(picked, prev)) {
-      var leftovers = shuffleArr(all.filter(function(id) { return picked.indexOf(id) === -1; }));
-      if (leftovers.length) picked[picked.length - 1] = leftovers[0];
-    }
-
-    // 4) shuffle order, never identical order to the previous round
+    // Shuffle order; never identical order to the previous round.
     picked = shuffleArr(picked);
     var guard = 0;
     while (prev.length === picked.length && sameArray(picked, prev) && guard < 10) {
@@ -1444,16 +1500,71 @@ body {
     return arr.map(normalize).filter(function(x) { return !!x; });
   }
 
+  // Sentence particles / filler words stripped for VOICE matching only (never for typing).
+  var VOICE_PREFIXES = ["정답은", "정답이", "정답", "답은", "이거", "그거", "저거", "이건", "그건", "저건", "이게", "그게", "저게", "혹시", "아마", "문제는"];
+  var VOICE_ENDINGS = ["이에요", "예요", "이요", "이야", "인가요", "인듯", "입니다", "인가", "이지", "이네", "야", "네", "정답"];
+  // Words that make the adjacent token a DIFFERENT / more specific item (e.g. "골드 키위" must not match "키위").
+  var VOICE_VARIANT_PREFIXES = ["골드", "그린", "청", "샤인", "애플", "매운", "누드", "꿀", "황도", "유기농", "초코"];
+  var VOICE_VARIANT_SUFFIXES = ["우유", "잼", "즙", "주스", "화채", "쿠키", "초코", "어니언", "콘스프", "아몬드", "오리지널", "매운맛", "버터칩", "칩"];
+
+  function stripVoiceEnding(t) {
+    for (var i = 0; i < VOICE_ENDINGS.length; i++) {
+      var e = VOICE_ENDINGS[i];
+      if (t.length > e.length && t.slice(-e.length) === e) return t.slice(0, -e.length);
+    }
+    return t;
+  }
+
+  function stripVoiceContext(s) {
+    var guard = 0, changed = true;
+    while (changed && guard < 8) {
+      changed = false;
+      for (var i = 0; i < VOICE_PREFIXES.length; i++) {
+        var p = VOICE_PREFIXES[i];
+        if (s.length > p.length && s.indexOf(p) === 0) { s = s.slice(p.length); changed = true; break; }
+      }
+      for (var j = 0; j < VOICE_ENDINGS.length; j++) {
+        var e = VOICE_ENDINGS[j];
+        if (s.length > e.length && s.slice(-e.length) === e) { s = s.slice(0, -e.length); changed = true; break; }
+      }
+      guard++;
+    }
+    return s;
+  }
+
+  // Strict voice match: exact equality only (whole utterance minus fillers, or an exact token). NEVER substring.
+  function voiceMatchesTarget(raw, targets) {
+    var text = String(raw || "");
+    var whole = normalize(text);
+    if (whole && (targets.indexOf(whole) !== -1 || targets.indexOf(stripVoiceContext(whole)) !== -1)) return true;
+    var toks = text.split(/\s+/).map(normalize).filter(function(x) { return !!x; });
+    for (var i = 0; i < toks.length; i++) {
+      var tok = toks[i];
+      var cand = stripVoiceEnding(tok);
+      if (targets.indexOf(tok) === -1 && targets.indexOf(cand) === -1) continue;
+      // Reject compound variant phrases like "골드 키위" / "딸기 우유" / "매운 새우깡".
+      var prev = i > 0 ? stripVoiceEnding(toks[i - 1]) : "";
+      var next = i + 1 < toks.length ? stripVoiceEnding(toks[i + 1]) : "";
+      if (prev && VOICE_VARIANT_PREFIXES.indexOf(prev) !== -1) continue;
+      if (next && VOICE_VARIANT_SUFFIXES.indexOf(next) !== -1) continue;
+      return true;
+    }
+    return false;
+  }
+
   function findMatch(texts, item) {
     var targets = targetsOf(item);
     for (var i = 0; i < texts.length; i++) {
-      var t = normalize(texts[i]);
-      if (!t) continue;
-      for (var j = 0; j < targets.length; j++) {
-        if (t.indexOf(targets[j]) !== -1) return String(texts[i]).trim();
-      }
+      if (voiceMatchesTarget(texts[i], targets)) return String(texts[i]).trim();
     }
     return null;
+  }
+
+  // Typing is strict exact equality (spaces/punctuation ignored) against the name + pronunciation-only aliases.
+  function matchesTyped(text, item) {
+    var t = normalize(text);
+    if (!t) return false;
+    return targetsOf(item).indexOf(t) !== -1;
   }
 
   function matchesItem(texts, item) {
@@ -1489,6 +1600,27 @@ body {
   // ============================================================
   // 8. START SCREEN RENDERING
   // ============================================================
+  function renderRemainNote() {
+    var el = document.getElementById("remain-note");
+    if (!el) return;
+    var c = CATEGORIES[state.cat];
+    var total = catIds(state.cat).length;
+    var seen = getSeen(state.cat);
+    var remain = Math.max(0, total - seen.length);
+    var p = PACES[state.pace];
+    var msg;
+    if (remain === 0) {
+      msg = c.name + " · 남은 새 문제: 0개 — 한 바퀴 다 돌았어요! 시작하면 새로 섞어요 🎲";
+    } else if (p.count === 0) {
+      msg = c.name + " · 남은 새 문제: " + remain + "개 — 다 나오면 자동으로 새로 섞어요!";
+    } else if (remain < p.count) {
+      msg = c.name + " · 남은 새 문제: " + remain + "개 — 이번 판은 겹치지 않게 " + remain + "문제만 나와요!";
+    } else {
+      msg = c.name + " · 남은 새 문제: " + remain + "개 (한 번 나온 문제는 10개 다 돌 때까지 안 나와요!)";
+    }
+    el.textContent = msg;
+  }
+
   function renderCategoryCards() {
     var grid = document.getElementById("cat-grid");
     var order = ["fruit", "snack"];
@@ -1497,6 +1629,7 @@ body {
       var seen = getSeen(cid);
       var best = getBest(cid, state.pace);
       var ids = catIds(cid);
+      var remain = Math.max(0, ids.length - seen.length);
       var dots = ids.map(function(id) {
         return '<span class="dot' + (seen.indexOf(id) !== -1 ? " on" : "") + '"></span>';
       }).join("");
@@ -1504,6 +1637,7 @@ body {
       return '<button type="button" class="cat-card' + (state.cat === cid ? " selected" : "") + '" data-cat="' + cid + '">' +
         '<div class="cat-emoji" aria-hidden="true">' + c.emoji + '</div>' +
         '<div class="cat-name">' + c.label + '</div>' +
+        '<div class="cat-remain">남은 새 문제: ' + remain + '개</div>' +
         '<div class="cat-meta">10명 · 정복률 ' + seen.length + ' / 10</div>' +
         '<div class="cat-dots" aria-hidden="true">' + dots + '</div>' +
         '<div class="cat-best">' + bestTxt + '</div>' +
@@ -1516,6 +1650,7 @@ body {
         renderCategoryCards();
       });
     });
+    renderRemainNote();
   }
 
   function renderPaceButtons() {
@@ -1588,6 +1723,14 @@ body {
     showScreen("screen-game");
     renderQuestion();
 
+    var wantCount = p.count === 0 ? 10 : p.count;
+    if (drawInfo.reset) showToast("한 바퀴 다 돌았어요! 새로 섞었어요.");
+    else if (ids.length < wantCount) showToast(
+      p.count === 0
+        ? "남은 새 문제 " + ids.length + "개부터 나와요 — 다 나오면 새로 섞어요!"
+        : "남은 새 문제 " + ids.length + "개 — 겹치지 않게 " + ids.length + "문제만 나와요!"
+    );
+
     state.timerId = setInterval(tick, 1000);
 
     if (srSupported && voicePref) startVoice();
@@ -1633,8 +1776,9 @@ body {
 
     if (state.idx >= state.deck.length) {
       if (p.count !== 0) { finishGame("done"); return; }
-      // 60s speed: draw a fresh cycle (unseen first)
+      // 60s speed: draw a fresh cycle (strictly unseen first)
       var nextIds = drawCharacters(state.cat, 10);
+      if (drawInfo.reset) showToast("한 바퀴 다 돌았어요! 새로 섞었어요.");
       var lastId = state.deck[state.deck.length - 1].id;
       if (nextIds.length > 1 && nextIds[0] === lastId) {
         var tmp = nextIds[0]; nextIds[0] = nextIds[1]; nextIds[1] = tmp;
@@ -1729,12 +1873,12 @@ body {
     var val = inp.value;
     if (!normalize(val)) return;
     var item = state.deck[state.idx];
-    if (matchesItem([val], item)) {
+    if (matchesTyped(val, item)) {
       state.heardText = "";
       markCorrect("type");
     } else {
       playChime("no");
-      document.getElementById("feedback-line").textContent = "아쉬워요! 다시 말하거나 힌트를 봐요";
+      document.getElementById("feedback-line").textContent = "아쉬워요! 딱 그 이름으로 다시 말하거나 힌트를 봐요";
       inp.classList.remove("shake");
       void inp.offsetWidth;
       inp.classList.add("shake");
@@ -1747,6 +1891,7 @@ body {
     state.locked = true;
     clearInterval(state.timerId);
     killRecognition();
+    hideToast();
     setMicState(srSupported ? "off" : "unsupported");
     renderCategoryCards();
     showScreen("screen-start");
@@ -1759,6 +1904,7 @@ body {
     state.lastReason = reason;
     clearInterval(state.timerId);
     killRecognition();
+    hideToast();
     setMicState(srSupported ? "off" : "unsupported");
     setTranscript("");
 
@@ -1872,11 +2018,16 @@ body {
     normalize: normalize,
     findMatch: findMatch,
     matchesItem: matchesItem,
+    matchesTyped: matchesTyped,
+    voiceMatchesTarget: voiceMatchesTarget,
+    targetsOf: targetsOf,
     findVoiceAction: findVoiceAction,
     showCategoryHint: showCategoryHint,
     showChosungHint: showChosungHint,
     PASS_COMMANDS: PASS_COMMANDS,
-    HINT_COMMANDS: HINT_COMMANDS
+    HINT_COMMANDS: HINT_COMMANDS,
+    getDrawInfo: function() { return drawInfo; },
+    showToast: showToast
   };
 
   renderPaceButtons();
