@@ -158,18 +158,10 @@ body {
   gap: 10px;
 }
 
-/* 5개 주제(홀수)일 때 마지막 카드는 다른 카드와 같은 크기로 가운데 정렬 */
-.cat-card:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
-  justify-self: center;
-  width: calc(50% - 5px);
-}
-
+/* 6개 주제(짝수): 모바일 2열×3줄, 데스크톱 3열×2줄 균등 배치 */
 @media (min-width: 620px) {
   .cat-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .cat-card { grid-column: span 2; }
-  .cat-card:last-child:nth-child(odd) { grid-column: 4 / span 2; width: auto; justify-self: stretch; }
-  .cat-card:nth-child(4) { grid-column: 2 / span 2; }
 }
 
 .cat-card {
@@ -867,8 +859,8 @@ body {
     <div class="hero">
       <div class="hero-badge">🎤 말로 맞히는 의인화 퀴즈</div>
       <h1>누구게? 말로 맞혀!</h1>
-      <p>옷·머리·분위기만 보고 아이스크림·라면·음료·과일·과자를 소리 내어 외쳐 보세요!</p>
-      <div class="hero-edition">5개 주제 · 90종 (과일·과자 각 30종!) 실사 화보 에디션 v5 ✨</div>
+      <p>옷·머리·분위기만 보고 아이스크림·라면·음료·과일·과자·동물을 소리 내어 외쳐 보세요!</p>
+      <div class="hero-edition">6개 주제 · 120종 (동물 30종 신규!) 실사 화보 에디션 v6 ✨</div>
     </div>
 
     <div class="cat-grid" id="cat-grid"></div>
@@ -1014,7 +1006,8 @@ body {
     snack: { id: "snack", name: "🍪 과자", emoji: "🍪", label: "과자", hint: "과자", short: "과자" },
     ice: { id: "ice", name: "🍦 아이스크림", emoji: "🍦", label: "아이스크림", hint: "아이스크림", short: "아이스크림" },
     ramen: { id: "ramen", name: "🍜 라면", emoji: "🍜", label: "라면", hint: "라면", short: "라면" },
-    drink: { id: "drink", name: "🥤 음료", emoji: "🥤", label: "음료", hint: "음료", short: "음료" }
+    drink: { id: "drink", name: "🥤 음료", emoji: "🥤", label: "음료", hint: "음료", short: "음료" },
+    animal: { id: "animal", name: "🐾 동물", emoji: "🐾", label: "동물", hint: "동물", short: "동물" }
   };
 
   var ITEMS = [
@@ -1116,7 +1109,39 @@ body {
     { id: "bacchus", cat: "drink", name: "박카스", aliases: [], img: "assets/drink_bacchus.jpg", chosung: "ㅂㅋㅅ", tags: "#로열블루재킷 #앰버셔츠 #기지개충전" },
     { id: "chocomilk", cat: "drink", name: "초코우유", aliases: [], img: "assets/drink_chocomilk.jpg", chosung: "ㅊㅋㅇㅇ", tags: "#밀크초코니트 #크리미화이트 #포근달달" },
     { id: "vita500", cat: "drink", name: "비타500", aliases: ["비타오백"], img: "assets/drink_vita500.jpg", chosung: "ㅂㅌ500", tags: "#비타민오렌지 #햇살광택 #상큼에너지" },
-    { id: "yujacha", cat: "drink", name: "유자차", aliases: [], img: "assets/drink_yujacha.jpg", chosung: "ㅇㅈㅊ", tags: "#허니옐로숄 #겨울창가 #따뜻한향기" }
+    { id: "yujacha", cat: "drink", name: "유자차", aliases: [], img: "assets/drink_yujacha.jpg", chosung: "ㅇㅈㅊ", tags: "#허니옐로숄 #겨울창가 #따뜻한향기" },
+
+    // ---- 🐾 동물 (30) ----
+    { id: "dog", cat: "animal", name: "강아지", aliases: [], img: "assets/animal_dog.jpg", chosung: "ㄱㅇㅈ", tags: "#충성미소 #골든퍼니트 #꼬리없는행복" },
+    { id: "cat", cat: "animal", name: "고양이", aliases: [], img: "assets/animal_cat.jpg", chosung: "ㄱㅇㅇ", tags: "#시크눈매 #실버새틴 #샤르르" },
+    { id: "rabbit", cat: "animal", name: "토끼", aliases: [], img: "assets/animal_rabbit.jpg", chosung: "ㅌㄲ", tags: "#긴귀리본 #폭신화이트 #깡총" },
+    { id: "lion", cat: "animal", name: "사자", aliases: [], img: "assets/animal_lion.jpg", chosung: "ㅅㅈ", tags: "#곱슬갈기 #골드브라운 #당당" },
+    { id: "tiger", cat: "animal", name: "호랑이", aliases: [], img: "assets/animal_tiger.jpg", chosung: "ㅎㄹㅇ", tags: "#검은줄무늬 #호박오렌지 #카리스마" },
+    { id: "giraffe", cat: "animal", name: "기린", aliases: [], img: "assets/animal_giraffe.jpg", chosung: "ㄱㄹ", tags: "#긴목터틀넥 #노랑브라운격자 #하늘해" },
+    { id: "elephant", cat: "animal", name: "코끼리", aliases: [], img: "assets/animal_elephant.jpg", chosung: "ㅋㄲㄹ", tags: "#큰귀칼라 #소프트그레이 #포근" },
+    { id: "panda", cat: "animal", name: "판다", aliases: [], img: "assets/animal_panda.jpg", chosung: "ㅍㄷ", tags: "#흑백대비 #동근안경 #느릇느릇" },
+    { id: "fox", cat: "animal", name: "여우", aliases: [], img: "assets/animal_fox.jpg", chosung: "ㅇㅇ", tags: "#주황털코트 #교할눈꼬리 #샤프" },
+    { id: "wolf", cat: "animal", name: "늑대", aliases: [], img: "assets/animal_wolf.jpg", chosung: "ㄴㄷ", tags: "#그레이후드 #차가운눈빛 #달빛" },
+    { id: "bear", cat: "animal", name: "곰", aliases: [], img: "assets/animal_bear.jpg", chosung: "ㄱ", tags: "#갈색퍼코트 #포옹 #동글" },
+    { id: "monkey", cat: "animal", name: "원숭이", aliases: [], img: "assets/animal_monkey.jpg", chosung: "ㅇㅅㅇ", tags: "#호기심큰눈 #바나나옐로포인트 #장난" },
+    { id: "squirrel", cat: "animal", name: "다람쥐", aliases: [], img: "assets/animal_squirrel.jpg", chosung: "ㄷㄹㅈ", tags: "#불룩볼 #밤색니트 #도토리없음" },
+    { id: "deer", cat: "animal", name: "사슴", aliases: [], img: "assets/animal_deer.jpg", chosung: "ㅅㅅ", tags: "#가지뿔머리핀 #연갈색 #우아" },
+    { id: "zebra", cat: "animal", name: "얼룩말", aliases: [], img: "assets/animal_zebra.jpg", chosung: "ㅇㄹㅁ", tags: "#흑백스트라잎 #기하학 #미니멀" },
+    { id: "penguin", cat: "animal", name: "펭귄", aliases: [], img: "assets/animal_penguin.jpg", chosung: "ㅍㄱ", tags: "#턱시도정장 #새하얀셔츠 #뒤뚱" },
+    { id: "owl", cat: "animal", name: "부엉이", aliases: [], img: "assets/animal_owl.jpg", chosung: "ㅂㅇㅇ", tags: "#둥근안경 #밤색트위드 #밤샘" },
+    { id: "eagle", cat: "animal", name: "독수리", aliases: [], img: "assets/animal_eagle.jpg", chosung: "ㄷㅅㄹ", tags: "#날카로운칼라 #암갈색 #비상" },
+    { id: "parrot", cat: "animal", name: "앵무새", aliases: [], img: "assets/animal_parrot.jpg", chosung: "ㅇㅁㅅ", tags: "#컬러블록 #깃은부리포인트 #수다" },
+    { id: "swan", cat: "animal", name: "백조", aliases: [], img: "assets/animal_swan.jpg", chosung: "ㅂㅈ", tags: "#길고우아한목선 #순백튜브톱 #호수빛" },
+    { id: "turtle", cat: "animal", name: "거북이", aliases: [], img: "assets/animal_turtle.jpg", chosung: "ㄱㅂㅇ", tags: "#등껍질무니 #올리브그린 #느린미소" },
+    { id: "whale", cat: "animal", name: "고래", aliases: [], img: "assets/animal_whale.jpg", chosung: "ㄱㄹ", tags: "#넓은심플 #딥네이비 #물대신빛" },
+    { id: "dolphin", cat: "animal", name: "돌고래", aliases: [], img: "assets/animal_dolphin.jpg", chosung: "ㄷㄱㄹ", tags: "#매끈한실크 #스카이그레이 #방글미소" },
+    { id: "shark", cat: "animal", name: "상어", aliases: [], img: "assets/animal_shark.jpg", chosung: "ㅅㅇ", tags: "#하얀날카로운칼라 #차가운그레이블루 #심해" },
+    { id: "octopus", cat: "animal", name: "문어", aliases: [], img: "assets/animal_octopus.jpg", chosung: "ㅁㅇ", tags: "#여덟갈래리본 #버건디퍼플 #다재다능" },
+    { id: "squid", cat: "animal", name: "오징어", aliases: [], img: "assets/animal_squid.jpg", chosung: "ㅇㅈㅇ", tags: "#길게늘어진슬리브 #아이보리 #말랑" },
+    { id: "crab", cat: "animal", name: "게", aliases: [], img: "assets/animal_crab.jpg", chosung: "ㄱ", tags: "#집게손제스처 #코랄레드 #옆걸음" },
+    { id: "butterfly", cat: "animal", name: "나비", aliases: [], img: "assets/animal_butterfly.jpg", chosung: "ㄴㅂ", tags: "#날개같은소매 #파스텔그라데이션 #가볍" },
+    { id: "bee", cat: "animal", name: "벌", aliases: [], img: "assets/animal_bee.jpg", chosung: "ㅂ", tags: "#노랑검은줄무니 #골드반짝 #부지런" },
+    { id: "hedgehog", cat: "animal", name: "고슴도치", aliases: [], img: "assets/animal_hedgehog.jpg", chosung: "ㄱㅅㄷㅊ", tags: "#뾰족머리핀 #브러운브라운 #수줍" }
   ];
 
   var PACES = {
@@ -1732,7 +1757,7 @@ body {
 
   function renderCategoryCards() {
     var grid = document.getElementById("cat-grid");
-    var order = ["fruit", "snack", "ice", "ramen", "drink"];
+    var order = ["fruit", "snack", "ice", "ramen", "drink", "animal"];
     grid.innerHTML = order.map(function(cid) {
       var c = CATEGORIES[cid];
       var seen = getSeen(cid);
