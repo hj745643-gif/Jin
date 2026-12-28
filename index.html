@@ -543,11 +543,14 @@ body {
 }
 
 .hint-text {
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 800;
   color: var(--accent-dark);
   text-align: center;
   min-height: 19px;
+  line-height: 1.45;
+  word-break: keep-all;
+  padding: 0 8px;
 }
 
 @media (prefers-color-scheme: dark) { .hint-text { color: var(--accent-3); } }
@@ -860,7 +863,7 @@ body {
       <div class="hero-badge">🎤 말로 맞히는 의인화 퀴즈</div>
       <h1>누구게? 말로 맞혀!</h1>
       <p>옷·머리·분위기만 보고 아이스크림·라면·음료·과일·과자·동물을 소리 내어 외쳐 보세요!</p>
-      <div class="hero-edition">6개 주제 · 180종 (모든 주제 30종!) 실사 화보 에디션 v7 ✨</div>
+      <div class="hero-edition">6개 주제 · 190종 (과일 40종 + 문장 힌트!) 실사 화보 에디션 v8 ✨</div>
     </div>
 
     <div class="cat-grid" id="cat-grid"></div>
@@ -886,8 +889,8 @@ body {
       <ol class="how-list">
         <li>시작하면 위쪽 <b>🎤 듣는 중</b> 배지가 켜져요. 안 되면 배지를 톡 누르세요.</li>
         <li>정답을 <b>정확히</b> 말하는 순간 <b>정답!</b> 처리되고 바로 다음 문제로 넘어가요. (“골드키위”는 키위 정답이 아니에요!)</li>
-        <li><b>“힌트”</b>·<b>“패스”</b>도 말로 돼요! “초성”·“분류”·<b>“넘겨”</b>·<b>“모르겠어”</b>까지.</li>
-        <li>안 들리면 <b>초성 힌트</b> · 직접 입력 · <b>정답! (+1)</b> 버튼도 돼요.</li>
+        <li><b>“힌트”</b>·<b>“패스”</b>도 말로 돼요! “힌트”는 은은한 <b>문장 힌트</b>, “초성”·“분류”·<b>“넘겨”</b>·<b>“모르겠어”</b>까지.</li>
+        <li>안 들리면 <b>💡 힌트</b> · 직접 입력 · <b>정답! (+1)</b> 버튼도 돼요. 초성은 <b>🔤 초성</b>을 눌러야 나와요.</li>
         <li>한 번 나온 캐릭터는 <b>그 주제를 다 돌 때까지</b> 다시 안 나와요 (팀이 바뀌어도 겹침 0!).</li>
       </ol>
       <div class="voice-tip">🎤 “정답” · “힌트” · “패스” 말로 바로 조작!</div>
@@ -944,8 +947,8 @@ body {
     </div>
 
     <div class="hint-row">
-      <button type="button" class="hint-btn" id="btn-hint-1">🏷 분류 힌트</button>
-      <button type="button" class="hint-btn" id="btn-hint-2">🔤 초성 힌트</button>
+      <button type="button" class="hint-btn" id="btn-hint-1">💡 힌트</button>
+      <button type="button" class="hint-btn" id="btn-hint-2">🔤 초성</button>
       <button type="button" class="hint-btn skip-btn" id="btn-skip">⏭ 패스</button>
     </div>
 
@@ -980,7 +983,7 @@ body {
           <span class="new-badge" id="best-new" hidden>NEW</span>
         </div>
       </div>
-      <div class="conquest-line" id="result-conquest">🍓 과일 정복률 0 / 30</div>
+      <div class="conquest-line" id="result-conquest">🍓 과일 정복률 0 / 40</div>
     </div>
 
     <div class="result-actions">
@@ -1011,37 +1014,47 @@ body {
   };
 
   var ITEMS = [
-    // ---- 🍓 과일 (30) ----
-    { id: "watermelon", cat: "fruit", name: "수박", aliases: [], img: "assets/fruit_watermelon.jpg", chosung: "ㅅㅂ", tags: "#초록줄무늬가디건 #빨간탑 #까만물방울단추" },
-    { id: "strawberry", cat: "fruit", name: "딸기", aliases: [], img: "assets/fruit_strawberry.jpg", chosung: "ㄸㄱ", tags: "#금빛씨알주근깨 #초록별깃 #글로시베리립" },
-    { id: "banana", cat: "fruit", name: "바나나", aliases: [], img: "assets/fruit_banana.jpg", chosung: "ㅂㄴㄴ", tags: "#껍질처럼벌어진옐로코트 #버터크림터틀 #블론드머리" },
-    { id: "apple", cat: "fruit", name: "사과", aliases: [], img: "assets/fruit_apple.jpg", chosung: "ㅅㄱ", tags: "#두손모아죄송 #사과합니다 #빨간새틴" },
-    { id: "grape", cat: "fruit", name: "포도", aliases: [], img: "assets/fruit_grape.jpg", chosung: "ㅍㄷ", tags: "#알알이포도핀 #로우번업두 #올리브숄" },
-    { id: "lemon", cat: "fruit", name: "레몬", aliases: [], img: "assets/fruit_lemon.jpg", chosung: "ㄹㅁ", tags: "#아이셔표정 #찡긋 #레몬옐로" },
-    { id: "peach", cat: "fruit", name: "복숭아", aliases: [], img: "assets/fruit_peach.jpg", chosung: "ㅂㅅㅇ", tags: "#복슬복슬모헤어 #핑크빛역광 #발그레볼" },
-    { id: "kiwi", cat: "fruit", name: "키위", aliases: [], img: "assets/fruit_kiwi.jpg", chosung: "ㅋㅇ", tags: "#갈색무스탕 #라임셔츠 #점박이타이" },
-    { id: "mango", cat: "fruit", name: "망고", aliases: [], img: "assets/fruit_mango.jpg", chosung: "ㅁㄱ", tags: "#망고실크드레스 #황금빛햇살 #야자잎그림자" },
-    { id: "cherry", cat: "fruit", name: "체리", aliases: [], img: "assets/fruit_cherry.jpg", chosung: "ㅊㄹ", tags: "#쌍둥이투샷 #하나로묶인머리 #체리레드" },
-    { id: "orange", cat: "fruit", name: "오렌지", aliases: [], img: "assets/fruit_orange.jpg", chosung: "ㅇㄹㅈ", tags: "#탱글주황니트 #햇살기공질감 #상큼미소" },
-    { id: "tangerine", cat: "fruit", name: "귤", aliases: [], img: "assets/fruit_tangerine.jpg", chosung: "ㄱ", tags: "#겨울이불감성 #동글주황맨투맨 #초록꼭지핀" },
-    { id: "blueberry", cat: "fruit", name: "블루베리", aliases: [], img: "assets/fruit_blueberry.jpg", chosung: "ㅂㄹㅂㄹ", tags: "#딥인디고벨벳 #뽀얀서리빛 #베레모" },
-    { id: "melon", cat: "fruit", name: "멜론", aliases: [], img: "assets/fruit_melon.jpg", chosung: "ㅁㄹ", tags: "#그물망니트 #연두실크속살 #달콤부드러움" },
-    { id: "chamoe", cat: "fruit", name: "참외", aliases: [], img: "assets/fruit_chamoe.jpg", chosung: "ㅊㅇ", tags: "#노란플리츠 #하얀세로줄 #여름햇살" },
-    { id: "pear", cat: "fruit", name: "배", aliases: [], img: "assets/fruit_pear.jpg", chosung: "ㅂ", tags: "#배감싸고웃음 #연황갈색린넨 #시원한가을" },
-    { id: "persimmon", cat: "fruit", name: "감", aliases: [], img: "assets/fruit_persimmon.jpg", chosung: "ㄱ", tags: "#짙은주황새틴 #올리브칼라 #가을여유" },
-    { id: "pomegranate", cat: "fruit", name: "석류", aliases: [], img: "assets/fruit_pomegranate.jpg", chosung: "ㅅㄹ", tags: "#루비빛비즈 #보석알알이 #매혹클러즈업" },
-    { id: "grapefruit", cat: "fruit", name: "자몽", aliases: [], img: "assets/fruit_grapefruit.jpg", chosung: "ㅈㅁ", tags: "#코랄핑크그라데이션 #쌉쌀상큼 #옆모습" },
-    { id: "lime", cat: "fruit", name: "라임", aliases: [], img: "assets/fruit_lime.jpg", chosung: "ㄹㅇ", tags: "#네온라임그린 #상큼윙크 #톡쏘는기분" },
-    { id: "pineapple", cat: "fruit", name: "파인애플", aliases: [], img: "assets/fruit_pineapple.jpg", chosung: "ㅍㅇㅇㅍ", tags: "#마름모격자니트 #초록왕관헤어 #열대카리스마" },
-    { id: "coconut", cat: "fruit", name: "코코넛", aliases: [], img: "assets/fruit_coconut.jpg", chosung: "ㅋㅋㄴ", tags: "#거친갈색트위드 #새하얀속셔츠 #휴양지무드" },
-    { id: "avocado", cat: "fruit", name: "아보카도", aliases: [], img: "assets/fruit_avocado.jpg", chosung: "ㅇㅂㅋㄷ", tags: "#짙은초록코트 #연두실크 #가운데밤색브로치" },
-    { id: "fig", cat: "fruit", name: "무화과", aliases: [], img: "assets/fruit_fig.jpg", chosung: "ㅁㅎㄱ", tags: "#자줏빛벨벳 #로즈핑크안감 #앤티크무드" },
-    { id: "plum", cat: "fruit", name: "자두", aliases: [], img: "assets/fruit_plum.jpg", chosung: "ㅈㄷ", tags: "#와인퍼플새틴 #빨간볼터치 #새초롬미소" },
-    { id: "apricot", cat: "fruit", name: "살구", aliases: [], img: "assets/fruit_apricot.jpg", chosung: "ㅅㄱ", tags: "#파스텔살구쉬폰 #봄햇살 #여리여리" },
-    { id: "dragonfruit", cat: "fruit", name: "용과", aliases: [], img: "assets/fruit_dragonfruit.jpg", chosung: "ㅇㄱ", tags: "#핫핑크비대칭깃 #순백셔츠 #검은깨도트" },
-    { id: "greengrape", cat: "fruit", name: "청포도", aliases: [], img: "assets/fruit_greengrape.jpg", chosung: "ㅊㅍㄷ", tags: "#투명연두구슬핀 #하얀린넨 #청량빛" },
-    { id: "hallabong", cat: "fruit", name: "한라봉", aliases: [], img: "assets/fruit_hallabong.jpg", chosung: "ㅎㄹㅂ", tags: "#봉긋올림머리 #주황퍼퍼자켓 #제주감성" },
-    { id: "papaya", cat: "fruit", name: "파파야", aliases: [], img: "assets/fruit_papaya.jpg", chosung: "ㅍㅍㅇ", tags: "#올리브자켓 #살몬오렌지실크 #검은진주목걸이" },
+    // ---- 🍓 과일 (40) ----
+    { id: "watermelon", cat: "fruit", name: "수박", aliases: [], img: "assets/fruit_watermelon.jpg", chosung: "ㅅㅂ", tags: "#초록줄무늬가디건 #빨간탑 #까만물방울단추", sentenceHint: "여름 소풍 자리에서 덩치 하나로 존재감을 뽐내는 초록빛 친구예요." },
+    { id: "strawberry", cat: "fruit", name: "딸기", aliases: [], img: "assets/fruit_strawberry.jpg", chosung: "ㄸㄱ", tags: "#금빛씨알주근깨 #초록별깃 #글로시베리립", sentenceHint: "봄 디저트 위에 단골로 올라가는, 작고 빨간 점박이 친구예요." },
+    { id: "banana", cat: "fruit", name: "바나나", aliases: [], img: "assets/fruit_banana.jpg", chosung: "ㅂㄴㄴ", tags: "#껍질처럼벌어진옐로코트 #버터크림터틀 #블론드머리", sentenceHint: "길쭉한 몸매에 노란 코트, 껍질을 벗기면 부드러운 속살이 나와요." },
+    { id: "apple", cat: "fruit", name: "사과", aliases: [], img: "assets/fruit_apple.jpg", chosung: "ㅅㄱ", tags: "#두손모아죄송 #사과합니다 #빨간새틴", sentenceHint: "두 손 모은 사죄 포즈, 가을엔 윤기 나는 빨간 얼굴로 나타나요." },
+    { id: "grape", cat: "fruit", name: "포도", aliases: [], img: "assets/fruit_grape.jpg", chosung: "ㅍㄷ", tags: "#알알이포도핀 #로우번업두 #올리브숄", sentenceHint: "한 알이 앙증맞게 작은 보랏빛 구슬들이 모여 한 송이를 이뤄요." },
+    { id: "lemon", cat: "fruit", name: "레몬", aliases: [], img: "assets/fruit_lemon.jpg", chosung: "ㄹㅁ", tags: "#아이셔표정 #찡긋 #레몬옐로", sentenceHint: "한입 물면 얼굴이 찡그려지는, 노란빛 톡 쏘는 신맛이에요." },
+    { id: "peach", cat: "fruit", name: "복숭아", aliases: [], img: "assets/fruit_peach.jpg", chosung: "ㅂㅅㅇ", tags: "#복슬복슬모헤어 #핑크빛역광 #발그레볼", sentenceHint: "보송보송한 털옷을 입고 볼을 발그레 물들인 여름 친구예요." },
+    { id: "kiwi", cat: "fruit", name: "키위", aliases: [], img: "assets/fruit_kiwi.jpg", chosung: "ㅋㅇ", tags: "#갈색무스탕 #라임셔츠 #점박이타이", sentenceHint: "털털한 갈색 겉옷을 벗기면, 검은 점이 박힌 초록 속살이 나와요." },
+    { id: "mango", cat: "fruit", name: "망고", aliases: [], img: "assets/fruit_mango.jpg", chosung: "ㅁㄱ", tags: "#망고실크드레스 #황금빛햇살 #야자잎그림자", sentenceHint: "홍조 없이 온통 황금빛으로 빛나는, 열대의 달콤한 왕이에요." },
+    { id: "cherry", cat: "fruit", name: "체리", aliases: [], img: "assets/fruit_cherry.jpg", chosung: "ㅊㄹ", tags: "#쌍둥이투샷 #하나로묶인머리 #체리레드", sentenceHint: "작고 빨간 얼굴이 꼭지로 묶여 늘 둘씩 나란히 다녀요." },
+    { id: "orange", cat: "fruit", name: "오렌지", aliases: [], img: "assets/fruit_orange.jpg", chosung: "ㅇㄹㅈ", tags: "#탱글주황니트 #햇살기공질감 #상큼미소", sentenceHint: "속살이 탱글하고 햇살처럼 환한 주황빛, 클래식한 상큼함이에요." },
+    { id: "tangerine", cat: "fruit", name: "귤", aliases: [], img: "assets/fruit_tangerine.jpg", chosung: "ㄱ", tags: "#겨울이불감성 #동글주황맨투맨 #초록꼭지핀", sentenceHint: "겨울 이불 속에 쏙 들어가 먹는, 한입 크기 주황빛 친구예요." },
+    { id: "blueberry", cat: "fruit", name: "블루베리", aliases: [], img: "assets/fruit_blueberry.jpg", chosung: "ㅂㄹㅂㄹ", tags: "#딥인디고벨벳 #뽀얀서리빛 #베레모", sentenceHint: "뽀얀 서리가 앉은 작은 남보라 구슬, 베레모가 트레이드마크예요." },
+    { id: "melon", cat: "fruit", name: "멜론", aliases: [], img: "assets/fruit_melon.jpg", chosung: "ㅁㄹ", tags: "#그물망니트 #연두실크속살 #달콤부드러움", sentenceHint: "겉은 그물처럼 얽힌 무늬, 안은 연두빛 속살이 달콤 부드러워요." },
+    { id: "chamoe", cat: "fruit", name: "참외", aliases: [], img: "assets/fruit_chamoe.jpg", chosung: "ㅊㅇ", tags: "#노란플리츠 #하얀세로줄 #여름햇살", sentenceHint: "노란 옷에 하얀 세로줄, 여름이면 아삭한 작은 친구예요." },
+    { id: "pear", cat: "fruit", name: "배", aliases: [], img: "assets/fruit_pear.jpg", chosung: "ㅂ", tags: "#배감싸고웃음 #연황갈색린넨 #시원한가을", sentenceHint: "가을에 목이 칼칼하면 떠오르는, 시원한 연황갈색 친구예요." },
+    { id: "persimmon", cat: "fruit", name: "감", aliases: [], img: "assets/fruit_persimmon.jpg", chosung: "ㄱ", tags: "#짙은주황새틴 #올리브칼라 #가을여유", sentenceHint: "가을 가지에 주렁주렁 매달린, 올리브 칼라의 주황빛 친구예요." },
+    { id: "pomegranate", cat: "fruit", name: "석류", aliases: [], img: "assets/fruit_pomegranate.jpg", chosung: "ㅅㄹ", tags: "#루비빛비즈 #보석알알이 #매혹클러즈업", sentenceHint: "가을이면 껍질 속에 루비빛 보석 알갱이를 가득 숨긴 친구예요." },
+    { id: "grapefruit", cat: "fruit", name: "자몽", aliases: [], img: "assets/fruit_grapefruit.jpg", chosung: "ㅈㅁ", tags: "#코랄핑크그라데이션 #쌉쌀상큼 #옆모습", sentenceHint: "상큼함 뒤에 쌉싸름함이 따라오는, 코랄빛 얼굴의 큰 친구예요." },
+    { id: "lime", cat: "fruit", name: "라임", aliases: [], img: "assets/fruit_lime.jpg", chosung: "ㄹㅇ", tags: "#네온라임그린 #상큼윙크 #톡쏘는기분", sentenceHint: "노란 사촌보다 작고 짙은 초록빛, 톡 쏘는 신맛이 매력이에요." },
+    { id: "pineapple", cat: "fruit", name: "파인애플", aliases: [], img: "assets/fruit_pineapple.jpg", chosung: "ㅍㅇㅇㅍ", tags: "#마름모격자니트 #초록왕관헤어 #열대카리스마", sentenceHint: "초록 왕관에 마름모 격자 무늬를 걸친, 열대의 카리스마예요." },
+    { id: "coconut", cat: "fruit", name: "코코넛", aliases: [], img: "assets/fruit_coconut.jpg", chosung: "ㅋㅋㄴ", tags: "#거친갈색트위드 #새하얀속셔츠 #휴양지무드", sentenceHint: "갈색 껍질 속에 하얀 속살과 맑은 물을 숨긴 휴양지 친구예요." },
+    { id: "avocado", cat: "fruit", name: "아보카도", aliases: [], img: "assets/fruit_avocado.jpg", chosung: "ㅇㅂㅋㄷ", tags: "#짙은초록코트 #연두실크 #가운데밤색브로치", sentenceHint: "겉은 짙은 초록, 속은 연두빛에 가운데 밤색 씨가 박혀 있어요." },
+    { id: "fig", cat: "fruit", name: "무화과", aliases: [], img: "assets/fruit_fig.jpg", chosung: "ㅁㅎㄱ", tags: "#자줏빛벨벳 #로즈핑크안감 #앤티크무드", sentenceHint: "자줏빛 껍질을 열면 안에 분홍빛 살과 작은 씨가 가득해요." },
+    { id: "plum", cat: "fruit", name: "자두", aliases: [], img: "assets/fruit_plum.jpg", chosung: "ㅈㄷ", tags: "#와인퍼플새틴 #빨간볼터치 #새초롬미소", sentenceHint: "와인빛 새틴 옷에 빨간 볼터치를 올린, 여름의 새초롬한 친구예요." },
+    { id: "apricot", cat: "fruit", name: "살구", aliases: [], img: "assets/fruit_apricot.jpg", chosung: "ㅅㄱ", tags: "#파스텔살구쉬폰 #봄햇살 #여리여리", sentenceHint: "봄 햇살 아래 여리여리하게 익는, 파스텔빛 노란 주황색 친구예요." },
+    { id: "dragonfruit", cat: "fruit", name: "용과", aliases: [], img: "assets/fruit_dragonfruit.jpg", chosung: "ㅇㄱ", tags: "#핫핑크비대칭깃 #순백셔츠 #검은깨도트", sentenceHint: "핫핑크 겉옷 안에 검은깨 같은 점이 박힌 하얀 속살이 있어요." },
+    { id: "greengrape", cat: "fruit", name: "청포도", aliases: [], img: "assets/fruit_greengrape.jpg", chosung: "ㅊㅍㄷ", tags: "#투명연두구슬핀 #하얀린넨 #청량빛", sentenceHint: "하얀 린넨 위로 연둣빛 구슬이 반짝, 작고 싱그러운 송이예요." },
+    { id: "hallabong", cat: "fruit", name: "한라봉", aliases: [], img: "assets/fruit_hallabong.jpg", chosung: "ㅎㄹㅂ", tags: "#봉긋올림머리 #주황퍼퍼자켓 #제주감성", sentenceHint: "작은 산처럼 솟은 올림머리, 주황 퍼 코트의 제주 친구예요." },
+    { id: "papaya", cat: "fruit", name: "파파야", aliases: [], img: "assets/fruit_papaya.jpg", chosung: "ㅍㅍㅇ", tags: "#올리브자켓 #살몬오렌지실크 #검은진주목걸이", sentenceHint: "올리브 재킷에 검은 진주 목걸이, 속살이 부드러운 열대 친구예요." },
+    { id: "shinemuscat", cat: "fruit", name: "샤인머스캣", aliases: ["샤인머스켓"], img: "assets/fruit_shinemuscat.jpg", chosung: "ㅅㅇㅁㅅㅋ", tags: "#옥빛진주귀걸이 #유광옥빛새틴 #하이포니테일", sentenceHint: "한 알이 묵직하고 껍질째 아삭하게 씹히는, 향긋한 옥빛 친구예요." },
+    { id: "kyoho", cat: "fruit", name: "거봉", aliases: [], img: "assets/fruit_kyoho.jpg", chosung: "ㄱㅂ", tags: "#잉크퍼플벨벳 #뽀얀과분가루 #로열업두", sentenceHint: "뽀얀 가루가 앉은 진보랏빛 큰 알, 벗겨 먹는 진한 맛이에요." },
+    { id: "nectarine", cat: "fruit", name: "천도복숭아", aliases: [], img: "assets/fruit_nectarine.jpg", chosung: "ㅊㄷㅂㅅㅇ", tags: "#유광래커재킷 #노을그라데이션 #슬릭헤어", sentenceHint: "반질반질 털 없는 얼굴인데, 이름은 보송보송한 사촌 편이래요." },
+    { id: "flatpeach", cat: "fruit", name: "납작복숭아", aliases: ["도넛복숭아"], img: "assets/fruit_flatpeach.jpg", chosung: "ㄴㅈㅂㅅㅇ", tags: "#도넛링모자 #납작실루엣 #발그레볼", sentenceHint: "둥근 형제들 사이에서 혼자 도넛처럼 옆으로 퍼진 개성파예요." },
+    { id: "goldkiwi", cat: "fruit", name: "골드키위", aliases: ["썬골드키위"], img: "assets/fruit_goldkiwi.jpg", chosung: "ㄱㄷㅋㅇ", tags: "#골드브론즈새틴 #햇살노란스카프 #매끈로우번", sentenceHint: "초록 사촌보다 훨씬 말끔하고, 속이 햇살처럼 노란 편이에요." },
+    { id: "applemango", cat: "fruit", name: "애플망고", aliases: [], img: "assets/fruit_applemango.jpg", chosung: "ㅇㅍㅁㄱ", tags: "#루비홍조드레스 #노을오렌지그라데이션 #동글볼", sentenceHint: "볼은 발그레 붉고 아랫부분은 노을빛으로 번지는 열대 친구예요." },
+    { id: "hongsi", cat: "fruit", name: "홍시", aliases: [], img: "assets/fruit_hongsi.jpg", chosung: "ㅎㅅ", tags: "#젤리오렌지슬립 #나른한기댐 #앰버조명", sentenceHint: "이빨보다 숟가락이 먼저 떠오르는, 말랑말랑한 가을 디저트 같아요." },
+    { id: "dangam", cat: "fruit", name: "단감", aliases: [], img: "assets/fruit_dangam.jpg", chosung: "ㄷㄱ", tags: "#각진오렌지재킷 #흰칼라 #손가락딱", sentenceHint: "가을 과일 중에서도 특히 반듯하고 아삭한 인상이 강해요." },
+    { id: "cheonhyehyang", cat: "fruit", name: "천혜향", aliases: [], img: "assets/fruit_cheonhyehyang.jpg", chosung: "ㅊㅎㅎ", tags: "#매끈로우번 #얇은오렌지실크 #향기잔상", sentenceHint: "껍질이 얇고 매끈한데 냄새가 멀리 퍼지는, 봄의 주황빛 친구예요." },
+    { id: "redhyang", cat: "fruit", name: "레드향", aliases: [], img: "assets/fruit_redhyang.jpg", chosung: "ㄹㄷㅎ", tags: "#다홍퀼팅코트 #울퉁불퉁패딩 #붉은조명", sentenceHint: "다홍빛 얼굴이 울퉁불퉁하고 넓적한, 당도 높은 겨울 친구예요." },
 
     // ---- 🍪 과자 (30) ----
     { id: "chocopie", cat: "snack", name: "초코파이", aliases: [], img: "assets/snack_chocopie.jpg", chosung: "ㅊㅋㅍㅇ", tags: "#따뜻한포옹 #情 #흑백흑" },
@@ -1313,6 +1326,7 @@ body {
     heardText: "",
     hintCatShown: false,
     hintChosungShown: false,
+    hintSentenceShown: false,
     lastReason: "done"
   };
 
@@ -1460,7 +1474,7 @@ body {
   var lastHintVoiceAt = 0;
   var pillTimer = null;
   var PASS_COMMANDS = ["패스", "스킵", "넘겨", "넘어가", "다음문제", "모르겠어", "모르겠다", "포기"];
-  var HINT_COMMANDS = ["분류힌트", "분류", "초성힌트", "초성", "힌트줘", "힌트"];
+  var HINT_COMMANDS = ["분류힌트", "분류", "초성힌트", "초성", "문장힌트", "문장", "힌트줘", "힌트"];
 
   function showVoicePill(text) {
     var el = document.getElementById("voice-pill");
@@ -1672,10 +1686,11 @@ body {
         var revealed = false;
         if (action.mode === "category") {
           if (!state.hintCatShown) revealed = showCategoryHint();
-        } else if (!state.hintChosungShown) {
-          revealed = showChosungHint();
-        } else if (!state.hintCatShown) {
-          revealed = showCategoryHint();
+        } else if (action.mode === "chosung") {
+          if (!state.hintChosungShown) revealed = showChosungHint();
+        } else {
+          // “힌트”·“문장힌트”: 은은한 문장 힌트 먼저 — 초성은 절대 자동으로 내지 않음
+          revealed = showHintAuto();
         }
         if (revealed) showVoicePill("🎤 “" + action.word + "” 들었어요!");
         return;
@@ -1699,7 +1714,7 @@ body {
   var VOICE_PREFIXES = ["정답은", "정답이", "정답", "답은", "이거", "그거", "저거", "이건", "그건", "저건", "이게", "그게", "저게", "혹시", "아마", "문제는"];
   var VOICE_ENDINGS = ["이에요", "예요", "이요", "이야", "인가요", "인듯", "입니다", "인가", "이지", "이네", "야", "네", "정답"];
   // Words that make the adjacent token a DIFFERENT / more specific item (e.g. "골드 키위" must not match "키위").
-  var VOICE_VARIANT_PREFIXES = ["골드", "그린", "청", "샤인", "애플", "매운", "누드", "꿀", "황도", "유기농", "초코"];
+  var VOICE_VARIANT_PREFIXES = ["골드", "그린", "청", "샤인", "애플", "매운", "누드", "꿀", "황도", "유기농", "초코", "천도", "납작", "단", "홍", "레드", "천혜", "한라", "거봉"];
   var VOICE_VARIANT_SUFFIXES = ["우유", "잼", "즙", "주스", "화채", "쿠키", "초코", "어니언", "콘스프", "아몬드", "오리지널", "매운맛", "버터칩", "칩"];
 
   function stripVoiceEnding(t) {
@@ -1776,16 +1791,17 @@ body {
         var pc = normalize(PASS_COMMANDS[p]);
         if (pc && t.indexOf(pc) !== -1) return { type: "pass", word: PASS_COMMANDS[p] };
       }
-      // 힌트 commands (분류 first, then 초성 / 힌트)
+      // 힌트 commands: 분류·초성은 말할 때만, 힌트·문장힌트 → 은은한 문장 힌트 먼저
       for (var h = 0; h < HINT_COMMANDS.length; h++) {
         var hc = normalize(HINT_COMMANDS[h]);
         if (!hc || t.indexOf(hc) === -1) continue;
         var isCat = HINT_COMMANDS[h].indexOf("분류") !== -1;
         var isCho = HINT_COMMANDS[h].indexOf("초성") !== -1;
+        var isSent = HINT_COMMANDS[h].indexOf("문장") !== -1;
         return {
           type: "hint",
           word: isCat ? "분류 힌트" : (isCho ? "초성 힌트" : "힌트"),
-          mode: isCat ? "category" : "auto"
+          mode: isCat ? "category" : (isCho ? "chosung" : (isSent ? "sentence" : "auto"))
         };
       }
     }
@@ -1955,6 +1971,29 @@ body {
     return true;
   }
 
+  function showSentenceHint() {
+    if (state.locked || !state.running) return false;
+    var item = state.deck[state.idx];
+    if (!item || !item.sentenceHint) return false;
+    document.getElementById("hint-text").textContent = "💡 " + item.sentenceHint;
+    state.hintSentenceShown = true;
+    return true;
+  }
+
+  // “힌트” (auto): 은은한 문장 힌트가 먼저. 문장 힌트가 없는 주제는 분류 힌트로 대신.
+  // 초성은 여기서 절대 내지 않음 — “초성”이라고 말하거나 초성 버튼을 눌렀을 때만.
+  function showHintAuto() {
+    if (state.locked || !state.running) return false;
+    var item = state.deck[state.idx];
+    if (!item) return false;
+    if (item.sentenceHint) {
+      if (state.hintSentenceShown) return false;
+      return showSentenceHint();
+    }
+    if (!state.hintCatShown) return showCategoryHint();
+    return false;
+  }
+
   function showChosungHint() {
     if (state.locked || !state.running) return false;
     var item = state.deck[state.idx];
@@ -1987,6 +2026,7 @@ body {
     state.locked = false;
     state.hintCatShown = false;
     state.hintChosungShown = false;
+    state.hintSentenceShown = false;
     lastHintVoiceAt = 0;
     hideVoicePill();
 
@@ -2173,7 +2213,7 @@ body {
   });
 
   document.getElementById("btn-hint-1").addEventListener("click", function() {
-    showCategoryHint();
+    showHintAuto();
   });
 
   document.getElementById("btn-hint-2").addEventListener("click", function() {
@@ -2219,6 +2259,8 @@ body {
     targetsOf: targetsOf,
     findVoiceAction: findVoiceAction,
     showCategoryHint: showCategoryHint,
+    showSentenceHint: showSentenceHint,
+    showHintAuto: showHintAuto,
     showChosungHint: showChosungHint,
     PASS_COMMANDS: PASS_COMMANDS,
     HINT_COMMANDS: HINT_COMMANDS,
