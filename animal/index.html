@@ -1,0 +1,2168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FFF6D6">
+<title>🐾 동물 의인화 음성 퀴즈 (50종)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🐾%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/*
+  Style: tabletop party-game portrait card deck.
+  Warm butter-yellow felt (#FFF6D6) + espresso ink (#231D16) thick borders + hard comic offset shadows.
+  Dark mode: plum-charcoal (#1B1624).
+  Fonts: Jua (display), Pretendard (body) with system fallbacks.
+*/
+:root {
+  --bg: #FFF6D6;
+  --bg-dot: rgba(242, 180, 65, 0.22);
+  --surface: #FFFFFF;
+  --surface-soft: #FFFBF0;
+  --ink: #231D16;
+  --ink-muted: #665B4E;
+  --border: #231D16;
+  --shadow: 0 5px 0 #231D16;
+  --shadow-sm: 0 3px 0 #231D16;
+  --accent: #FF6B4A;
+  --accent-dark: #D94E30;
+  --accent-2: #12A594;
+  --accent-3: #F5B400;
+  --danger: #E5484D;
+  --ok-bg: #E3F9F2;
+  --ok-ink: #0C6B5B;
+  --skip-bg: #F3EFE4;
+  --chip-bg: #FFE9A8;
+  --input-bg: #FFFFFF;
+  --sel-bg: #FFF1CC;
+  --warn-bg: #FFF0D6;
+  --warn-ink: #7A4A00;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1B1624;
+    --bg-dot: rgba(255, 210, 125, 0.08);
+    --surface: #282136;
+    --surface-soft: #312842;
+    --ink: #FFF6E5;
+    --ink-muted: #C4B8D4;
+    --border: #0F0B16;
+    --shadow: 0 5px 0 #0F0B16;
+    --shadow-sm: 0 3px 0 #0F0B16;
+    --accent: #FF7B5C;
+    --accent-dark: #D95538;
+    --accent-2: #2FD1BC;
+    --accent-3: #FFC933;
+    --danger: #FF6369;
+    --ok-bg: #153D36;
+    --ok-ink: #72F2DC;
+    --skip-bg: #362C47;
+    --chip-bg: #3C304E;
+    --input-bg: #1E1829;
+    --sel-bg: #3D2F52;
+    --warn-bg: #4A3410;
+    --warn-ink: #FFD98A;
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--bg-dot) 1.7px, transparent 1.7px);
+  background-size: 20px 20px;
+  color: var(--ink);
+  font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  line-height: 1.4;
+}
+
+body {
+  padding: max(12px, env(safe-area-inset-top)) 14px max(22px, env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+}
+
+.app {
+  width: 100%;
+  max-width: 540px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 780px) {
+  .app { max-width: 600px; }
+}
+
+.screen { display: none; flex-direction: column; gap: 10px; }
+.screen.active { display: flex; }
+
+/* ---------- Start screen ---------- */
+.hero { text-align: center; padding: 2px 4px 0; }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--chip-bg);
+  border: 2px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.hero h1 {
+  font-family: "Jua", "Pretendard Variable", "Pretendard", sans-serif;
+  font-weight: 400;
+  font-size: clamp(30px, 8vw, 42px);
+  margin: 9px 0 5px;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+}
+
+.hero p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.hero-edition {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 3px 11px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--accent-dark);
+  background: var(--surface);
+  border: 1.5px dashed var(--border);
+  border-radius: 999px;
+}
+
+@media (prefers-color-scheme: dark) { .hero-edition { color: var(--accent-3); } }
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* 동물 50종 전용 요약 패널 (이미지 없음 — 스포일러 0) */
+.animal-panel {
+  background: var(--surface);
+  border: 2.5px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.animal-panel-head { display: flex; align-items: center; gap: 12px; }
+.animal-panel-head .cat-emoji { font-size: 40px; }
+.animal-panel-info { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+.animal-panel-info .cat-name { font-size: 22px; }
+.animal-panel-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.cat-card {
+  appearance: none;
+  background: var(--surface);
+  color: var(--ink);
+  border: 2.5px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 14px 8px 13px;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-family: inherit;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.12s ease;
+}
+
+.cat-card:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--border); }
+.cat-card.selected { background: var(--sel-bg); outline: 3px solid var(--accent); outline-offset: -5px; }
+
+.cat-emoji { font-size: 48px; line-height: 1; }
+
+.cat-name { font-family: "Jua", "Pretendard Variable", sans-serif; font-weight: 400; font-size: clamp(20px, 5.8vw, 25px); line-height: 1.1; white-space: nowrap; }
+
+.cat-remain {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent-dark);
+  background: var(--chip-bg);
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+
+@media (prefers-color-scheme: dark) { .cat-remain { color: var(--accent-3); } }
+
+.remain-note {
+  text-align: center;
+  background: var(--chip-bg);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.cat-meta { font-size: 12.5px; font-weight: 800; color: var(--ink-muted); }
+.cat-dots { display: flex; gap: 3px; flex-wrap: wrap; justify-content: center; }
+.dot { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--border); background: var(--surface-soft); }
+.dot.on { background: var(--accent-2); }
+.cat-best { font-size: 11px; font-weight: 700; color: var(--ink-muted); }
+
+.panel {
+  background: var(--surface);
+  border: 2.5px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.panel-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.panel-sub { font-size: 11.5px; font-weight: 700; color: var(--ink-muted); }
+
+.seg-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.seg-btn {
+  appearance: none;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-soft);
+  color: var(--ink);
+  padding: 8px 4px;
+  min-height: 52px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 13.5px;
+  line-height: 1.2;
+  transition: transform 0.08s ease, background 0.12s ease;
+}
+
+.seg-btn span.sub { font-size: 10.5px; font-weight: 700; color: var(--ink-muted); }
+.seg-btn.selected { background: var(--accent-3); color: #231D16; box-shadow: var(--shadow-sm); }
+.seg-btn.selected span.sub { color: #4A3A00; }
+.seg-btn:active { transform: translateY(2px); }
+
+.how-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.notice-ok, .notice-warn {
+  font-size: 12.5px;
+  font-weight: 700;
+  border-radius: 12px;
+  padding: 9px 11px;
+  border: 2px solid var(--border);
+  line-height: 1.4;
+}
+
+.notice-ok { background: var(--ok-bg); color: var(--ok-ink); }
+.notice-warn { background: var(--warn-bg); color: var(--warn-ink); }
+.notice-warn + .notice-warn, .notice-ok + .notice-warn { margin-top: 6px; }
+
+.cta-btn {
+  appearance: none;
+  width: 100%;
+  min-height: 58px;
+  border: 2.5px solid var(--border);
+  border-radius: 18px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-family: "Jua", "Pretendard Variable", sans-serif;
+  font-weight: 400;
+  font-size: 25px;
+  letter-spacing: 0.5px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.cta-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--border); }
+
+.start-foot { text-align: center; font-size: 12px; color: var(--ink-muted); font-weight: 600; }
+
+.link-btn {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--accent-dark);
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (prefers-color-scheme: dark) { .link-btn { color: var(--accent-3); } }
+
+/* ---------- Game screen ---------- */
+.hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pill {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  padding: 6px 13px;
+  font-weight: 800;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pill.score { background: var(--accent-2); color: #FFFFFF; }
+.pill.score.pop { animation: scorePop 0.35s ease; }
+
+@keyframes scorePop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+
+.icon-btn {
+  appearance: none;
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.icon-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--border); }
+
+.timer-wrap {
+  width: 100%;
+  height: 14px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.timer-bar {
+  height: 100%;
+  width: 100%;
+  background: var(--accent-2);
+  transition: width 0.25s linear, background 0.25s ease;
+}
+
+.timer-bar.low { background: var(--danger); }
+
+.mic-row { display: flex; align-items: center; gap: 7px; }
+
+.mic-badge {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 11px;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mic-badge:disabled { cursor: default; opacity: 0.9; }
+.mic-badge .mic-dot { width: 9px; height: 9px; border-radius: 50%; background: #B9B0A3; border: 1.5px solid var(--border); display: inline-block; flex-shrink: 0; }
+.mic-badge.on { background: var(--accent-2); color: #FFFFFF; }
+.mic-badge.on .mic-dot { background: #A6FFEA; animation: dotPulse 1s infinite; }
+.mic-badge.waiting .mic-dot { background: var(--accent-3); }
+.mic-badge.blocked, .mic-badge.unsupported { background: var(--skip-bg); color: var(--ink-muted); }
+
+@keyframes dotPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.55; }
+}
+
+.transcript {
+  flex: 1;
+  min-width: 0;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.transcript.live { color: var(--ok-ink); background: var(--ok-bg); }
+
+.voice-banner {
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px 11px;
+  line-height: 1.4;
+}
+
+.voice-tip {
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-top: -2px;
+}
+
+.voice-pill {
+  align-self: center;
+  background: var(--chip-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.stage {
+  background: var(--surface);
+  border: 3px solid var(--border);
+  border-radius: 26px;
+  box-shadow: var(--shadow);
+  padding: 11px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.stage-top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink-muted);
+}
+
+.portrait-frame {
+  width: min(232px, 58vw);
+  aspect-ratio: 3 / 4;
+  border-radius: 20px;
+  border: 3px solid var(--border);
+  overflow: hidden;
+  background: var(--surface-soft);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+
+@media (min-height: 820px) {
+  .portrait-frame { width: min(258px, 62vw); }
+}
+
+@media (max-height: 740px) {
+  .portrait-frame { width: min(192px, 50vw); }
+  .stage { padding: 8px 10px 10px; gap: 6px; }
+  .btn-correct { min-height: 46px; font-size: 20px; }
+  .answer-input, .submit-btn { min-height: 46px; }
+}
+
+.portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.portrait-frame img.pop { animation: cardIn 0.24s ease; }
+
+@keyframes cardIn {
+  from { opacity: 0.2; transform: scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+.hint-text {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--accent-dark);
+  text-align: center;
+  min-height: 19px;
+  line-height: 1.45;
+  word-break: keep-all;
+  padding: 0 8px;
+}
+
+@media (prefers-color-scheme: dark) { .hint-text { color: var(--accent-3); } }
+
+/* Stamp overlay */
+.stamp {
+  position: absolute;
+  inset: 0;
+  background: rgba(227, 249, 242, 0.95);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.92);
+  transition: opacity 0.16s ease, transform 0.18s ease;
+  z-index: 5;
+  padding: 14px;
+  text-align: center;
+}
+
+@media (prefers-color-scheme: dark) { .stamp { background: rgba(16, 62, 54, 0.95); } }
+
+.stamp.show { opacity: 1; transform: scale(1); }
+.stamp.skip { background: rgba(243, 239, 228, 0.95); }
+@media (prefers-color-scheme: dark) { .stamp.skip { background: rgba(54, 44, 71, 0.96); } }
+
+.stamp-big {
+  font-family: "Jua", "Pretendard Variable", sans-serif;
+  font-weight: 400;
+  font-size: 56px;
+  color: var(--ok-ink);
+  line-height: 1;
+  transform: rotate(-4deg);
+}
+
+.stamp.skip .stamp-big { color: var(--ink); font-size: 36px; transform: none; }
+
+.stamp-sub {
+  font-family: "Jua", "Pretendard Variable", sans-serif;
+  font-weight: 400;
+  font-size: 30px;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.stamp-tags { font-size: 12.5px; font-weight: 700; color: var(--ink-muted); }
+.stamp-heard { font-size: 12.5px; font-weight: 800; color: var(--accent-dark); min-height: 18px; }
+@media (prefers-color-scheme: dark) { .stamp-heard { color: var(--accent-3); } }
+
+/* ---------- Answer controls ---------- */
+.hint-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.hint-btn {
+  appearance: none;
+  background: var(--chip-bg);
+  color: var(--ink);
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 4px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  min-height: 36px;
+  padding: 6px 2px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+}
+
+.hint-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--border); }
+.hint-btn.skip-btn { background: var(--surface); }
+
+.input-row { display: flex; gap: 8px; }
+
+.answer-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 50px;
+  border: 2.5px solid var(--border);
+  border-radius: 16px;
+  background: var(--input-bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  padding: 0 13px;
+  outline: none;
+}
+
+.answer-input::placeholder { color: var(--ink-muted); opacity: 0.75; font-weight: 600; }
+.answer-input:focus { border-color: var(--accent); }
+.answer-input.shake { animation: shake 0.3s ease; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.submit-btn {
+  appearance: none;
+  min-height: 50px;
+  padding: 0 17px;
+  border: 2.5px solid var(--border);
+  border-radius: 16px;
+  background: var(--accent-2);
+  color: #FFFFFF;
+  font-family: "Jua", "Pretendard Variable", sans-serif;
+  font-weight: 400;
+  font-size: 19px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.submit-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--border); }
+
+.feedback-line {
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--danger);
+  min-height: 16px;
+}
+
+.btn-correct {
+  appearance: none;
+  width: 100%;
+  min-height: 52px;
+  border: 2.5px solid var(--border);
+  border-radius: 16px;
+  background: var(--accent-2);
+  color: #FFFFFF;
+  font-family: "Jua", "Pretendard Variable", sans-serif;
+  font-weight: 400;
+  font-size: 22px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+
+.btn-correct:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--border); }
+
+.correct-row { display: grid; grid-template-columns: 1.35fr 1fr; gap: 8px; }
+
+.btn-reveal {
+  appearance: none;
+  width: 100%;
+  min-height: 52px;
+  border: 2.5px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: "Jua", "Pretendard Variable", sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-reveal:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--border); }
+
+.note-line {
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  font-weight: 600;
+  padding: 0 6px;
+}
+
+/* ---------- Result screen ---------- */
+.result-card {
+  background: var(--surface);
+  border: 3px solid var(--border);
+  border-radius: 26px;
+  box-shadow: var(--shadow);
+  padding: 20px 15px 18px;
+  text-align: center;
+}
+
+.result-score {
+  font-family: "Jua", "Pretendard Variable", sans-serif;
+  font-weight: 400;
+  font-size: 58px;
+  line-height: 1.05;
+  color: var(--accent);
+  margin: 6px 0 2px;
+}
+
+.result-comment { font-size: 14.5px; font-weight: 700; color: var(--ink-muted); }
+
+.result-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 13px;
+}
+
+.stat-box {
+  background: var(--surface-soft);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 9px 4px;
+  position: relative;
+}
+
+.stat-val { font-family: "Jua", "Pretendard Variable", sans-serif; font-weight: 400; font-size: 22px; }
+.stat-label { font-size: 11.5px; color: var(--ink-muted); font-weight: 700; }
+.new-badge {
+  position: absolute;
+  top: -9px;
+  right: -4px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  padding: 1px 6px;
+}
+
+.conquest-line { margin-top: 11px; font-size: 13px; font-weight: 800; color: var(--ink-muted); }
+
+.result-actions { display: grid; grid-template-columns: 1fr 1.35fr; gap: 10px; }
+.result-actions .cta-btn { min-height: 54px; font-size: 22px; }
+
+.btn-secondary {
+  appearance: none;
+  min-height: 54px;
+  border: 2.5px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: "Jua", "Pretendard Variable", sans-serif;
+  font-weight: 400;
+  font-size: 19px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+
+.btn-secondary:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--border); }
+
+.review-list { display: flex; flex-direction: column; gap: 8px; }
+
+.review-item {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 7px 11px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.review-thumb {
+  width: 46px;
+  height: 58px;
+  border-radius: 10px;
+  border: 2px solid var(--border);
+  object-fit: cover;
+  object-position: center top;
+  flex-shrink: 0;
+}
+
+.review-info { flex: 1; min-width: 0; }
+.review-name { font-weight: 800; font-size: 16px; }
+.review-tags { font-size: 11.5px; color: var(--ink-muted); font-weight: 600; }
+
+.tag-ok, .tag-skip {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.tag-ok { background: var(--ok-bg); color: var(--ok-ink); }
+.tag-skip { background: var(--skip-bg); color: var(--ink-muted); }
+
+.confetti-piece {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  border: 1.5px solid #231D16;
+  pointer-events: none;
+  z-index: 50;
+  animation: confettiFall 0.9s ease-out forwards;
+}
+
+@keyframes confettiFall {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(320deg); opacity: 0; }
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  max-width: min(92vw, 460px);
+  background: var(--ink);
+  color: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 10px 15px;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+  z-index: 80;
+  pointer-events: none;
+}
+</style>
+</head>
+<body>
+<main class="app">
+
+  <!-- ================= START SCREEN ================= -->
+  <section id="screen-start" class="screen active">
+    <div class="hero">
+      <div class="hero-badge">🎤 말로 맞히는 의인화 퀴즈</div>
+      <h1>🐾 동물 의인화 음성 퀴즈 (50종)</h1>
+      <p>옷·머리·분위기만 보고 동물 이름을 소리 내어 외쳐 보세요!</p>
+      <div class="hero-edition">동물 50종 전용 · 은은한 문장 힌트 · 실사 화보 에디션 ✨</div>
+    </div>
+
+    <div class="animal-panel" id="animal-panel">
+      <div class="animal-panel-head">
+        <div class="cat-emoji" aria-hidden="true">🐾</div>
+        <div class="animal-panel-info">
+          <div class="cat-name">동물 50종</div>
+          <div class="cat-remain" id="animal-remain">남은 새 문제: 50개</div>
+        </div>
+      </div>
+      <div class="cat-dots" id="animal-dots" aria-hidden="true"></div>
+      <div class="animal-panel-foot">
+        <span class="cat-meta" id="animal-conquest">정복률 0 / 50</span>
+        <span class="cat-best" id="animal-best">아직 기록 없음</span>
+      </div>
+    </div>
+    <div class="remain-note" id="remain-note"></div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <span>라운드 설정</span>
+        <span class="panel-sub" id="pace-note">10문제 · 2분</span>
+      </div>
+      <div class="seg-row" id="pace-row">
+        <button type="button" class="seg-btn selected" data-pace="p10">10문제<span class="sub">2분 · 추천</span></button>
+        <button type="button" class="seg-btn" data-pace="p6">6문제<span class="sub">90초</span></button>
+        <button type="button" class="seg-btn" data-pace="speed">60초 스피드<span class="sub">최대한 많이!</span></button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <span>🎤 말로 맞히는 방법</span>
+        <span class="panel-sub">동물 50종 전용!</span>
+      </div>
+      <ol class="how-list">
+        <li>시작하면 위쪽 <b>🎤 듣는 중</b> 배지가 켜져요. 안 되면 배지를 톡 누르세요.</li>
+        <li>동물 이름을 <b>정확히</b> 말하는 순간 <b>정답!</b> 처리되고 바로 다음 문제로 넘어가요. (“고래”는 “돌고래” 정답이 아니에요!)</li>
+        <li><b>“힌트”</b>는 은은한 <b>문장 힌트</b>가 먼저, <b>“초성”</b>·<b>“분류”</b>는 말할 때만 나와요. <b>“패스”</b>·<b>“스킵”</b>·<b>“넘겨”</b>·<b>“모르겠어”</b>도 말로 돼요!</li>
+        <li>안 들리면 <b>💡 힌트</b> · 직접 입력 · <b>정답! (+1)</b> 버튼도 돼요. 초성은 <b>🔤 초성</b>, 분류는 <b>🏷 분류</b>, 정답 공개는 <b>👀 정답 보기</b>를 눌러요.</li>
+        <li>한 번 나온 동물은 <b>50종을 다 돌 때까지</b> 다시 안 나와요 (팀이 바뀌어도 겹침 0!).</li>
+      </ol>
+      <div class="voice-tip">🎤 “정답” · “힌트” · “초성” · “패스” 말로 바로 조작!</div>
+      <div class="voice-tip">📱 카카오톡 인앱 브라우저에서는 마이크가 안 될 수 있어요 — Chrome·Safari로 열어 주세요.</div>
+      <div id="voice-notice"></div>
+    </div>
+
+    <button type="button" class="cta-btn" id="btn-start">게임 시작! 🎤</button>
+
+    <div class="start-foot">
+      기록과 정복률은 이 기기에만 저장돼요 · <button type="button" class="link-btn" id="btn-reset">기록 초기화</button>
+    </div>
+  </section>
+
+  <!-- ================= GAME SCREEN ================= -->
+  <section id="screen-game" class="screen">
+    <div class="hud">
+      <button type="button" class="icon-btn" id="btn-quit" aria-label="나가기">←</button>
+      <div class="pill" id="hud-time">01:30</div>
+      <div class="pill score" id="hud-score">정답 0</div>
+    </div>
+
+    <div class="timer-wrap">
+      <div class="timer-bar" id="timer-bar"></div>
+    </div>
+
+    <div class="mic-row">
+      <button type="button" class="mic-badge" id="mic-badge" aria-live="polite">
+        <span class="mic-dot"></span><span id="mic-label">🎤 준비 중…</span>
+      </button>
+      <div class="transcript" id="transcript">들리는 말: … (정답을 말해 보세요)</div>
+    </div>
+    <div class="voice-tip">🎤 “정답” · “힌트” · “패스” 말로 바로 조작!</div>
+    <div class="voice-pill" id="voice-pill" role="status" aria-live="polite" hidden></div>
+    <div class="voice-banner" id="voice-banner" hidden></div>
+
+    <div class="stage" id="stage">
+      <div class="stage-top">
+        <span id="hud-topic">🐾 동물 50종</span>
+        <span id="hud-progress">1 / 6</span>
+      </div>
+
+      <div class="portrait-frame">
+        <img id="char-img" src="" alt="의인화 캐릭터">
+      </div>
+
+      <div class="hint-text" id="hint-text"></div>
+
+      <div class="stamp" id="stamp">
+        <div class="stamp-big" id="stamp-big">정답!</div>
+        <div class="stamp-sub" id="stamp-sub"></div>
+        <div class="stamp-tags" id="stamp-tags"></div>
+        <div class="stamp-heard" id="stamp-heard"></div>
+      </div>
+    </div>
+
+    <div class="hint-row">
+      <button type="button" class="hint-btn" id="btn-hint-1">💡 힌트</button>
+      <button type="button" class="hint-btn" id="btn-hint-2">🔤 초성</button>
+      <button type="button" class="hint-btn" id="btn-hint-3">🏷 분류</button>
+      <button type="button" class="hint-btn skip-btn" id="btn-skip">⏭ 패스</button>
+    </div>
+
+    <div class="input-row">
+      <input type="text" class="answer-input" id="answer-input" placeholder="직접 입력 (예: 강아지)" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+      <button type="button" class="submit-btn" id="btn-submit">확인</button>
+    </div>
+    <div class="feedback-line" id="feedback-line"></div>
+
+    <div class="correct-row">
+      <button type="button" class="btn-correct" id="btn-correct">정답! (+1)</button>
+      <button type="button" class="btn-reveal" id="btn-reveal">👀 정답 보기</button>
+    </div>
+    <div class="note-line">말로 정답 · “힌트” · “초성” · “패스”까지 자동! 버튼은 말이 안 될 때만 눌러 주세요.</div>
+  </section>
+
+  <!-- ================= RESULT SCREEN ================= -->
+  <section id="screen-result" class="screen">
+    <div class="result-card">
+      <div class="hero-badge" id="result-badge">완주 성공!</div>
+      <div class="result-score" id="result-score">0점</div>
+      <div class="result-comment" id="result-comment"></div>
+      <div class="result-stats">
+        <div class="stat-box">
+          <div class="stat-val" id="stat-acc">0%</div>
+          <div class="stat-label">정답률</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="stat-streak">0연속</div>
+          <div class="stat-label">최고 연속</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="stat-best">0점</div>
+          <div class="stat-label" id="stat-best-label">최고 기록</div>
+          <span class="new-badge" id="best-new" hidden>NEW</span>
+        </div>
+      </div>
+      <div class="conquest-line" id="result-conquest">🐾 동물 정복률 0 / 50</div>
+    </div>
+
+    <div class="result-actions">
+      <button type="button" class="btn-secondary" id="btn-home">처음으로</button>
+      <button type="button" class="cta-btn" id="btn-replay">한 판 더!</button>
+    </div>
+
+    <div class="review-list" id="review-list"></div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</main>
+
+<script>
+(function() {
+  "use strict";
+
+  // ============================================================
+  // 1. DATA
+  // ============================================================
+  var CATEGORIES = {
+    animal: { id: "animal", name: "🐾 동물", emoji: "🐾", label: "동물", short: "동물" }
+  };
+
+  var ITEMS = [
+    // ---- 🐾 동물 50종 전용 (../assets/animal_*.jpg 공유) ----
+    { id: "dog", cat: "animal", name: "강아지", aliases: ["개"], img: "../assets/animal_dog.jpg", chosung: "ㄱㅇㅈ", group: "반려동물·작은 포유류", tags: "#골든테디후디 #현관앞환영 #꼬리흔들미소", sentenceHint: "현관 앞에서 꼬리를 흔들며 하루 종일 주인만 기다려요." },
+    { id: "cat", cat: "animal", name: "고양이", aliases: ["야옹이", "냥이"], img: "../assets/animal_cat.jpg", chosung: "ㄱㅇㅇ", group: "반려동물·작은 포유류", tags: "#액체실버슬립 #높은곳도도 #느린깜빡눈", sentenceHint: "높은 곳에 몸을 말고 앉아 눈을 느리게 깜빡여요." },
+    { id: "rabbit", cat: "animal", name: "토끼", aliases: ["토깽이"], img: "../assets/animal_rabbit.jpg", chosung: "ㅌㄲ", group: "반려동물·작은 포유류", tags: "#흰솜앙고라 #깡충깡충 #긴스카프자락", sentenceHint: "하얀 솜처럼 폭신한 차림으로 깡충깡충 뛰어올라요." },
+    { id: "lion", cat: "animal", name: "사자", aliases: ["라이온"], img: "../assets/animal_lion.jpg", chosung: "ㅅㅈ", group: "맹수·야생 포유류", tags: "#황금곱슬갈기 #로우앵글위엄 #골드테일러드", sentenceHint: "황금빛 곱슬갈기가 바람에 출렁이며 당당하게 앉아 있어요." },
+    { id: "tiger", cat: "animal", name: "호랑이", aliases: ["범"], img: "../assets/animal_tiger.jpg", chosung: "ㅎㄹㅇ", group: "맹수·야생 포유류", tags: "#주황붓결줄무늬 #웅크린포효 #호박빛눈동자", sentenceHint: "주황빛 몸에 검은 붓글씨 줄무늬, 몸을 낮추고 노려봐요." },
+    { id: "giraffe", cat: "animal", name: "기린", aliases: [], img: "../assets/animal_giraffe.jpg", chosung: "ㄱㄹ", group: "가축·대형 포유류", tags: "#하늘향한긴목 #노랑밤색패치워크 #높은올림머리", sentenceHint: "길고 긴 목을 하늘로 뻗어 높은 곳을 내려다봐요." },
+    { id: "elephant", cat: "animal", name: "코끼리", aliases: [], img: "../assets/animal_elephant.jpg", chosung: "ㅋㄲㄹ", group: "가축·대형 포유류", tags: "#커다란팬부채귀 #회색오버코트 #긴트렁크소매", sentenceHint: "커다란 귀를 부채처럼 펼치고 느릿느릿 걸어요." },
+    { id: "panda", cat: "animal", name: "판다", aliases: ["팬더"], img: "../assets/animal_panda.jpg", chosung: "ㅍㄷ", group: "맹수·야생 포유류", tags: "#흑백대비 #흰패딩검정어깨 #대나무그림자", sentenceHint: "흑백 대비가 또렷한 몸으로 대나무 숲에서 뒹굴어요." },
+    { id: "fox", cat: "animal", name: "여우", aliases: [], img: "../assets/animal_fox.jpg", chosung: "ㅇㅇ", group: "맹수·야생 포유류", tags: "#주황샤프보브 #뒤돌아교활미소 #흰깃칼라", sentenceHint: "가느다란 눈매로 살짝 뒤돌아 웃는 짓궂은 매력이에요." },
+    { id: "wolf", cat: "animal", name: "늑대", aliases: [], img: "../assets/animal_wolf.jpg", chosung: "ㄴㄷ", group: "맹수·야생 포유류", tags: "#달빛하울링 #은회색롱트렌치 #뒷모습고개젖힘", sentenceHint: "달빛 아래 고개를 젖히고 길게 울부짖어요." },
+    { id: "bear", cat: "animal", name: "곰", aliases: ["곰돌이"], img: "../assets/animal_bear.jpg", chosung: "ㄱ", group: "맹수·야생 포유류", tags: "#초콜릿테디플리스 #와락자기포옹 #동글동글", sentenceHint: "커다란 갈색 몸으로 와락 안아 줄 듯 포근해요." },
+    { id: "monkey", cat: "animal", name: "원숭이", aliases: ["몽키"], img: "../assets/animal_monkey.jpg", chosung: "ㅇㅅㅇ", group: "맹수·야생 포유류", tags: "#바나나옐로니트 #매달리기장난 #호기심큰눈", sentenceHint: "앙증맞은 손으로 매달리며 장난을 멈추지 않아요." },
+    { id: "squirrel", cat: "animal", name: "다람쥐", aliases: [], img: "../assets/animal_squirrel.jpg", chosung: "ㄷㄹㅈ", group: "반려동물·작은 포유류", tags: "#볼빵빵도토리 #밤색골지니트 #부풀린버슬스커트", sentenceHint: "볼을 빵빵하게 불리고 도토리를 숨기느라 바빠요." },
+    { id: "deer", cat: "animal", name: "사슴", aliases: [], img: "../assets/animal_deer.jpg", chosung: "ㅅㅅ", group: "맹수·야생 포유류", tags: "#아기점박이원피스 #가느다란다리 #가지머리장식", sentenceHint: "숲 사이로 가느다란 다리를 우아하게 내디뎌요." },
+    { id: "zebra", cat: "animal", name: "얼룩말", aliases: ["지브라"], img: "../assets/animal_zebra.jpg", chosung: "ㅇㄹㅁ", group: "가축·대형 포유류", tags: "#흑백기하학줄 #반듯한정장 #흰머리스트라이프", sentenceHint: "검고 흰 줄무늬가 반듯하게 떨어진 차림이에요." },
+    { id: "penguin", cat: "animal", name: "펭귄", aliases: [], img: "../assets/animal_penguin.jpg", chosung: "ㅍㄱ", group: "조류", tags: "#블랙턱시도 #흰셔츠보타이 #뒤뚱걸음", sentenceHint: "새하얀 셔츠 위로 검은 턱시도를 갖춰 입고 뒤뚱뒤뚱 걸어요." },
+    { id: "owl", cat: "animal", name: "부엉이", aliases: [], img: "../assets/animal_owl.jpg", chosung: "ㅂㅇㅇ", group: "조류", tags: "#왕큰둥근안경 #브라운트위드 #뒤돌아보기", sentenceHint: "동그란 안경 뒤로 밤을 새우며 부드럽게 속삭여요." },
+    { id: "eagle", cat: "animal", name: "독수리", aliases: [], img: "../assets/animal_eagle.jpg", chosung: "ㄷㅅㄹ", group: "조류", tags: "#활짝날개팔 #높은절벽 #갈색테일러드", sentenceHint: "높은 하늘을 등지고 날개를 활짝 펼쳐 솟아올라요." },
+    { id: "parrot", cat: "animal", name: "앵무새", aliases: ["앵무"], img: "../assets/animal_parrot.jpg", chosung: "ㅇㅁㅅ", group: "조류", tags: "#원색컬러블록 #화려한러플깃 #수다쟁이웃음", sentenceHint: "알록달록한 원색 옷을 입고 수다스럽게 떠들어요." },
+    { id: "swan", cat: "animal", name: "백조", aliases: [], img: "../assets/animal_swan.jpg", chosung: "ㅂㅈ", group: "조류", tags: "#긴목선발레 #순백튤드레스 #호수빛반사", sentenceHint: "호수처럼 잔잔한 빛 아래 긴 목선을 우아하게 굽혀요." },
+    { id: "turtle", cat: "animal", name: "거북이", aliases: ["거북"], img: "../assets/animal_turtle.jpg", chosung: "ㄱㅂㅇ", group: "파충류·양서류", tags: "#올리브육각누빔 #등껍질망토 #뒤돌아느린미소", sentenceHint: "올리브빛 등껍질 무늬 망토를 두르고 천천히 걸어요." },
+    { id: "whale", cat: "animal", name: "고래", aliases: [], img: "../assets/animal_whale.jpg", chosung: "ㄱㄹ", group: "바다·물가 생물", tags: "#깊은남색대왕드레스 #수직빛줄기 #거대한고요", sentenceHint: "깊은 바다처럼 넓고 묵직한 남색 자락이 바닥까지 퍼져요." },
+    { id: "dolphin", cat: "animal", name: "돌고래", aliases: [], img: "../assets/animal_dolphin.jpg", chosung: "ㄷㄱㄹ", group: "바다·물가 생물", tags: "#액체실버슬립 #공중아크점프 #물보라미소", sentenceHint: "매끈한 은빛 몸으로 물보라 위를 활처럼 뛰어올라요." },
+    { id: "shark", cat: "animal", name: "상어", aliases: [], img: "../assets/animal_shark.jpg", chosung: "ㅅㅇ", group: "바다·물가 생물", tags: "#차가운회색수트 #날카로운흰깃 #서늘한정면", sentenceHint: "차가운 회색 정장에 하얀 날카로운 깃, 눈빛이 서늘해요." },
+    { id: "octopus", cat: "animal", name: "문어", aliases: [], img: "../assets/animal_octopus.jpg", chosung: "ㅁㅇ", group: "바다·물가 생물", tags: "#여덟갈래자줏빛리본 #버건디벨벳 #원형시퀸흡반", sentenceHint: "여덟 갈래 자줏빛 리본을 사방으로 펼쳐 춤을 춰요." },
+    { id: "squid", cat: "animal", name: "오징어", aliases: [], img: "../assets/animal_squid.jpg", chosung: "ㅇㅈㅇ", group: "바다·물가 생물", tags: "#아이보리삼각망토 #길게늘어진리본 #물속부유", sentenceHint: "아이보리빛 매끈한 몸으로 물속을 나풀나풀 떠다녀요." },
+    { id: "crab", cat: "animal", name: "게", aliases: [], img: "../assets/animal_crab.jpg", chosung: "ㄱ", group: "바다·물가 생물", tags: "#코랄레드점프수트 #손으로집는제스처 #옆걸음", sentenceHint: "새빨간 옷을 입고 옆으로 사뿐사뿐 걸어가요." },
+    { id: "butterfly", cat: "animal", name: "나비", aliases: [], img: "../assets/animal_butterfly.jpg", chosung: "ㄴㅂ", group: "곤충", tags: "#파스텔날개소매 #시어오간자 #가벼운회전", sentenceHint: "파스텔 날개 같은 소매를 펼쳐 가볍게 회전해요." },
+    { id: "bee", cat: "animal", name: "벌", aliases: ["꿀벌"], img: "../assets/animal_bee.jpg", chosung: "ㅂ", group: "곤충", tags: "#노랑검정줄무늬 #허니콤보케 #부지런한걸음", sentenceHint: "노랑과 검정 줄무늬 옷을 입고 부지런히 날아다녀요." },
+    { id: "hedgehog", cat: "animal", name: "고슴도치", aliases: [], img: "../assets/animal_hedgehog.jpg", chosung: "ㄱㅅㄷㅊ", group: "반려동물·작은 포유류", tags: "#뾰족가시털코트 #웅크린수줍 #짧은가시머리", sentenceHint: "가시처럼 뾰족한 갈색 털옷을 입고 몸을 웅크려요." },
+    { id: "horse", cat: "animal", name: "말", aliases: [], img: "../assets/animal_horse.jpg", chosung: "ㅁ", group: "가축·대형 포유류", tags: "#밤색질주 #바람에날리는갈기 #초원질주", sentenceHint: "긴 갈기를 바람에 날리며 초원을 힘차게 달려요." },
+    { id: "cow", cat: "animal", name: "소", aliases: [], img: "../assets/animal_cow.jpg", chosung: "ㅅ", group: "가축·대형 포유류", tags: "#검정점박이판초 #목방울브로치 #느긋한눈망울", sentenceHint: "느긋한 큰 눈망울로 목에 방울을 달고 서 있어요." },
+    { id: "pig", cat: "animal", name: "돼지", aliases: [], img: "../assets/animal_pig.jpg", chosung: "ㄷㅈ", group: "가축·대형 포유류", tags: "#버블검핑크퍼퍼 #동그란배 #만족스런웃음", sentenceHint: "분홍빛 몸에 동그란 배를 두드리며 만족스레 웃어요." },
+    { id: "sheep", cat: "animal", name: "양", aliases: [], img: "../assets/animal_sheep.jpg", chosung: "ㅇ", group: "가축·대형 포유류", tags: "#구름솜울니트 #몽실몽실 #얌전한미소", sentenceHint: "구름처럼 몽실몽실한 하얀 털옷을 입고 얌전히 서 있어요." },
+    { id: "goat", cat: "animal", name: "염소", aliases: [], img: "../assets/animal_goat.jpg", chosung: "ㅇㅅ", group: "가축·대형 포유류", tags: "#굽은뿔머리 #뾰족턱수염 #바위위계단", sentenceHint: "뾰족한 턱수염과 굽은 뿔을 단 채 바위 위에 올라서요." },
+    { id: "chicken", cat: "animal", name: "닭", aliases: [], img: "../assets/animal_chicken.jpg", chosung: "ㄷ", group: "조류", tags: "#빨간볏머리장식 #흰퍼프블라우스 #우쭐대는자세", sentenceHint: "머리 위 빨간 볏을 세우고 날개를 퍼덕이며 우쭐대요." },
+    { id: "duck", cat: "animal", name: "오리", aliases: [], img: "../assets/animal_duck.jpg", chosung: "ㅇㄹ", group: "조류", tags: "#노란우비 #뒤뚱뒤뚱 #넓은주황챙", sentenceHint: "노란 우비를 입고 뒤뚱뒤뚱 걸으며 시끄럽게 울어요." },
+    { id: "frog", cat: "animal", name: "개구리", aliases: [], img: "../assets/animal_frog.jpg", chosung: "ㄱㄱㄹ", group: "파충류·양서류", tags: "#연둣빛글로시후디 #쪼그린점프자세 #연잎빛조명", sentenceHint: "연잎 위에 몸을 낮추고 다음 자리를 겨눠요." },
+    { id: "snake", cat: "animal", name: "뱀", aliases: [], img: "../assets/animal_snake.jpg", chosung: "ㅂ", group: "파충류·양서류", tags: "#에메랄드시퀸드레스 #S자긴트레인 #매끈한S라인", sentenceHint: "초록빛 매끈한 자락이 바닥을 길게 휘감고 흘러요." },
+    { id: "crocodile", cat: "animal", name: "악어", aliases: [], img: "../assets/animal_crocodile.jpg", chosung: "ㅇㅇ", group: "파충류·양서류", tags: "#탁한물속반신 #삼각능선스터드 #이빨번뜩미소", sentenceHint: "탁한 물속에서 반쯤 몸을 드러낸 채 이빨을 번뜩여요." },
+    { id: "hippo", cat: "animal", name: "하마", aliases: [], img: "../assets/animal_hippo.jpg", chosung: "ㅎㅁ", group: "가축·대형 포유류", tags: "#커다란하품웃음 #회자주퍼퍼 #강물에잠긴", sentenceHint: "커다란 입을 크게 벌려 하품하듯 웃으며 물에 잠겨 있어요." },
+    { id: "rhino", cat: "animal", name: "코뿔소", aliases: [], img: "../assets/animal_rhino.jpg", chosung: "ㅋㅃㅅ", group: "가축·대형 포유류", tags: "#회색판갑옷코트 #이마위뿔하나 #단단한정면", sentenceHint: "회색 갑옷 같은 옷에 이마 위 뿔 하나를 세우고 으르렁대요." },
+    { id: "kangaroo", cat: "animal", name: "캥거루", aliases: [], img: "../assets/animal_kangaroo.jpg", chosung: "ㅋㄱㄹ", group: "맹수·야생 포유류", tags: "#앞주머니포켓 #점프바운드 #커다란운동화", sentenceHint: "커다란 앞주머니에 손을 넣고 폴짝폴짝 뛰어요." },
+    { id: "koala", cat: "animal", name: "코알라", aliases: [], img: "../assets/animal_koala.jpg", chosung: "ㅋㅇㄹ", group: "맹수·야생 포유류", tags: "#나뭇가지꼬옥 #회색플리스 #졸린눈", sentenceHint: "나뭇가지에 매달린 채 눈을 감고 느긋하게 잠들어요." },
+    { id: "raccoon", cat: "animal", name: "너구리", aliases: ["라쿤"], img: "../assets/animal_raccoon.jpg", chosung: "ㄴㄱㄹ", group: "맹수·야생 포유류", tags: "#검은가면메이크업 #링무늬스카프 #살금살금엿보기", sentenceHint: "검은 가면 같은 눈 주위 무늬로 살금살금 엿봐요." },
+    { id: "hamster", cat: "animal", name: "햄스터", aliases: ["햄찌"], img: "../assets/animal_hamster.jpg", chosung: "ㅎㅅㅌ", group: "반려동물·작은 포유류", tags: "#빵빵한볼주머니 #황금크림퍼퍼 #작은두손", sentenceHint: "빵빵하게 불린 두 볼에 먹이를 가득 감춰 두었어요." },
+    { id: "otter", cat: "animal", name: "수달", aliases: [], img: "../assets/animal_otter.jpg", chosung: "ㅅㄷ", group: "바다·물가 생물", tags: "#물위에누워 #모은두손 #초콜릿브라운슬립", sentenceHint: "물 위에 누워 배를 보이고 두 손을 가지런히 모아요." },
+    { id: "seal", cat: "animal", name: "물개", aliases: [], img: "../assets/animal_seal.jpg", chosung: "ㅁㄱ", group: "바다·물가 생물", tags: "#은회색매끈 #손뼉치기 #둥글둥글", sentenceHint: "매끈한 은회색 몸으로 둥글게 누워 마주 손뼉을 쳐요." },
+    { id: "peacock", cat: "animal", name: "공작새", aliases: ["공작"], img: "../assets/animal_peacock.jpg", chosung: "ㄱㅈㅅ", group: "조류", tags: "#청록부채트레인 #금록눈무늬시퀸 #높이든턱", sentenceHint: "짙은 청록빛 깃을 부채처럼 활짝 펼쳐 자랑스레 서 있어요." },
+    { id: "flamingo", cat: "animal", name: "플라밍고", aliases: ["홍학"], img: "../assets/animal_flamingo.jpg", chosung: "ㅍㄹㅁㄱ", group: "조류", tags: "#한쪽다리균형 #코랄핑크튤 #긴목선", sentenceHint: "분홍빛 우아한 몸으로 한쪽 다리를 세우고 서 있어요." },
+  ];
+
+  var PACES = {
+    p10: { id: "p10", label: "10문제", sub: "2분 · 추천", count: 10, time: 120 },
+    p6: { id: "p6", label: "6문제", sub: "90초", count: 6, time: 90 },
+    speed: { id: "speed", label: "60초 스피드", sub: "최대한 많이!", count: 0, time: 60 }
+  };
+
+  // 이 페이지(/animal/)만의 독립 저장 키 — 주제 통합 페이지(pvq_*)와 기록이 섞이지 않는다.
+  var KEY = "pvq_animal_only_";              // localStorage prefix (reset clears this prefix)
+  var SEEN_KEY = "pvq_animal_only_seen_v1";  // exhaustion queue (oldest -> newest)
+  var LAST_KEY = "pvq_animal_only_last_v1";  // previous deck order
+  var VOICE_KEY = "pvq_animal_only_voice_v1"; // mic on/off preference
+
+  // ============================================================
+  // 2. UTILITIES
+  // ============================================================
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function lsKeys() { try { return Object.keys(localStorage); } catch (e) { return []; } }
+
+  function parseArr(raw) {
+    if (!raw) return [];
+    try { var v = JSON.parse(raw); return Object.prototype.toString.call(v) === "[object Array]" ? v : []; }
+    catch (e) { return []; }
+  }
+
+  // Unbiased random integer in [0, max): crypto.getRandomValues when available, else Math.random.
+  function randInt(max) {
+    if (max <= 1) return 0;
+    try {
+      if (typeof crypto !== "undefined" && crypto.getRandomValues) {
+        var limit = Math.floor(4294967296 / max) * max;
+        var buf = new Uint32Array(1);
+        var v;
+        do { crypto.getRandomValues(buf); v = buf[0]; } while (v >= limit);
+        return v % max;
+      }
+    } catch (e) {}
+    return Math.floor(Math.random() * max);
+  }
+
+  // Full-deck Fisher-Yates shuffle (crypto-backed when available) — never groups or orders items.
+  function shuffleArr(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = randInt(i + 1);
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function sameArray(a, b) {
+    if (a.length !== b.length) return false;
+    for (var i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+    return true;
+  }
+
+  function normalize(s) {
+    return String(s || "").toLowerCase().replace(/[\s\-_.,!?'"`~·…()\[\]{}:;]/g, "");
+  }
+
+  function formatTime(sec) {
+    sec = Math.max(0, sec);
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  var toastTimer = null;
+  function showToast(msg, ms) {
+    var el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() { el.hidden = true; }, ms || 2600);
+  }
+
+  function hideToast() {
+    clearTimeout(toastTimer);
+    var el = document.getElementById("toast");
+    if (el) { el.hidden = true; el.textContent = ""; }
+  }
+
+  function catIds() {
+    return ITEMS.map(function(it) { return it.id; });
+  }
+
+  function itemById(id) {
+    for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].id === id) return ITEMS[i];
+    return null;
+  }
+
+  // ============================================================
+  // 3. STATE
+  // ============================================================
+  var state = {
+    cat: "animal",
+    pace: "p10",
+    deck: [],
+    idx: 0,
+    score: 0,
+    streak: 0,
+    bestStreak: 0,
+    totalTime: 90,
+    timeLeft: 90,
+    timerId: null,
+    locked: false,
+    running: false,
+    history: [],
+    heardText: "",
+    hintChosungShown: false,
+    hintSentenceShown: false,
+    hintCatShown: false,
+    lastReason: "done"
+  };
+
+  // ============================================================
+  // 4. NON-REPEAT ROTATION (localStorage — animal-only page, own keys)
+  // ============================================================
+  function getSeen() { return parseArr(lsGet(SEEN_KEY)); }          // oldest -> newest
+  function setSeen(arr) { lsSet(SEEN_KEY, JSON.stringify(arr)); }
+  function getLastDeck() { return parseArr(lsGet(LAST_KEY)); }
+  function setLastDeck(arr) { lsSet(LAST_KEY, JSON.stringify(arr)); }
+
+  function markSeen(id) {
+    var s = getSeen().filter(function(x) { return x !== id; });
+    s.push(id);
+    var max = ITEMS.length;
+    if (s.length > max) s = s.slice(-max);
+    setSeen(s);
+  }
+
+  var drawInfo = { reset: false, remaining: 0, remainingAfter: 0 };
+
+  // Strict exhaustion queue: an item is locked out until EVERY item in the category has been shown.
+  function drawCharacters(need) {
+    var all = catIds();
+    need = Math.min(need, all.length);
+    var seen = getSeen();               // exhaustion queue: shown items in this cycle (oldest -> newest)
+    var prev = getLastDeck();           // previous drawn deck ids (order)
+
+    var unseen = shuffleArr(all.filter(function(id) { return seen.indexOf(id) === -1; }));
+    drawInfo.reset = false;
+
+    // Reset ONLY when the whole pool has been shown (unseen === 0).
+    if (unseen.length === 0) {
+      setSeen([]);
+      unseen = shuffleArr(all);
+      drawInfo.reset = true;
+    }
+
+    // Use ALL remaining unseen items first; never pad with already-shown items (zero repeats for the next team).
+    var picked = unseen.slice(0, need);
+    drawInfo.remaining = unseen.length;
+    drawInfo.remainingAfter = unseen.length - picked.length;
+
+    // Shuffle order; never identical order to the previous round.
+    picked = shuffleArr(picked);
+    var guard = 0;
+    while (prev.length === picked.length && sameArray(picked, prev) && guard < 10) {
+      picked = shuffleArr(picked);
+      guard++;
+    }
+    if (prev.length === picked.length && sameArray(picked, prev) && picked.length > 1) {
+      picked = picked.slice(1).concat(picked[0]);
+    }
+
+    setLastDeck(picked);
+    return picked;
+  }
+
+  function bestKey(paceId) { return KEY + "best_v1_" + paceId; }
+  function getBest(paceId) { return parseInt(lsGet(bestKey(paceId)) || "0", 10) || 0; }
+  function saveBest(paceId, val) {
+    var prev = getBest(paceId);
+    if (val > prev) { lsSet(bestKey(paceId), String(val)); return { best: val, isNew: val > 0 }; }
+    return { best: prev, isNew: false };
+  }
+
+  // ============================================================
+  // 5. AUDIO + CONFETTI
+  // ============================================================
+  var audioCtx = null;
+
+  function getAudio() {
+    try {
+      if (!audioCtx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        audioCtx = new AC();
+      }
+      if (audioCtx.state === "suspended") { try { audioCtx.resume(); } catch (e) {} }
+      return audioCtx;
+    } catch (e) { return null; }
+  }
+
+  function playChime(kind) {
+    var ctx = getAudio();
+    if (!ctx) return;
+    try {
+      var now = ctx.currentTime;
+      function tone(freq, start, dur, vol, type) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = type || "triangle";
+        o.frequency.setValueAtTime(freq, now + start);
+        g.gain.setValueAtTime(0.0001, now + start);
+        g.gain.exponentialRampToValueAtTime(vol || 0.13, now + start + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0008, now + start + dur);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now + start); o.stop(now + start + dur + 0.03);
+      }
+      if (kind === "ok" || kind === true) {
+        tone(523.25, 0, 0.2, 0.12); tone(659.25, 0.07, 0.2, 0.12); tone(783.99, 0.14, 0.22, 0.13); tone(1046.5, 0.21, 0.3, 0.14);
+      } else if (kind === "no") {
+        tone(220, 0, 0.14, 0.07, "sine"); tone(175, 0.09, 0.18, 0.07, "sine");
+      } else if (kind === "done") {
+        tone(523.25, 0, 0.2, 0.12); tone(659.25, 0.1, 0.2, 0.12); tone(783.99, 0.2, 0.22, 0.13); tone(1046.5, 0.3, 0.26, 0.14); tone(1318.5, 0.42, 0.48, 0.14);
+      } else if (kind === "time") {
+        tone(392, 0, 0.25, 0.11); tone(329.63, 0.16, 0.25, 0.11); tone(261.63, 0.32, 0.4, 0.11);
+      }
+    } catch (e) {}
+  }
+
+  function confetti(n) {
+    var colors = ["#FF6B4A", "#12A594", "#FFD43B", "#4DABF7", "#FF8FA3", "#B197FC"];
+    var stage = document.getElementById("stage");
+    var rect = stage ? stage.getBoundingClientRect() : { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
+    var cx = rect.left + rect.width / 2;
+    var cy = rect.top + rect.height / 2;
+    n = n || 18;
+    for (var i = 0; i < n; i++) {
+      var p = document.createElement("div");
+      p.className = "confetti-piece";
+      var ang = (Math.PI * 2 * i) / n + (Math.random() * 0.3);
+      var dist = 90 + Math.random() * 130;
+      p.style.left = cx + "px";
+      p.style.top = cy + "px";
+      p.style.background = colors[i % colors.length];
+      p.style.setProperty("--dx", Math.cos(ang) * dist + "px");
+      p.style.setProperty("--dy", Math.sin(ang) * dist + 70 + "px");
+      document.body.appendChild(p);
+      setTimeout(function(el) { if (el.parentNode) el.parentNode.removeChild(el); }, 950, p);
+    }
+  }
+
+  // ============================================================
+  // 6. VOICE RECOGNITION (Web Speech API)
+  // ============================================================
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  var srSupported = !!SR;
+  var sr = null;
+  var listening = false;       // recognition instance currently active
+  var wantListen = false;      // user wants listening while game runs
+  var micBlocked = false;      // permission / service blocked
+  var restartTimer = null;
+  var netErrors = 0;
+  var voicePref = lsGet(VOICE_KEY) !== "off";
+  var lastHintVoiceAt = 0;
+  var pillTimer = null;
+  var PASS_COMMANDS = ["패스", "스킵", "넘겨", "넘어가", "다음문제", "모르겠어", "모르겠다", "포기"];
+  var HINT_COMMANDS = ["분류힌트", "분류", "초성힌트", "초성", "문장힌트", "문장", "힌트줘", "힌트"];
+
+  function showVoicePill(text) {
+    var el = document.getElementById("voice-pill");
+    if (!el) return;
+    el.textContent = text;
+    el.hidden = false;
+    clearTimeout(pillTimer);
+    pillTimer = setTimeout(function() { el.hidden = true; }, 1500);
+  }
+
+  function hideVoicePill() {
+    clearTimeout(pillTimer);
+    var el = document.getElementById("voice-pill");
+    if (el) { el.hidden = true; el.textContent = ""; }
+  }
+
+  function setMicState(mode) {
+    var el = document.getElementById("mic-badge");
+    var label = document.getElementById("mic-label");
+    el.className = "mic-badge " + mode;
+    if (mode === "on") label.textContent = "🎤 듣는 중";
+    else if (mode === "waiting") label.textContent = "🎤 잠깐 멈춤…";
+    else if (mode === "off") label.textContent = "🎤 꺼짐 · 눌러서 켜기";
+    else if (mode === "blocked") label.textContent = "🎤 마이크 막힘 · 눌러서 다시 켜기";
+    else if (mode === "unsupported") label.textContent = "🎤 음성 인식 불가 · 타자로 풀기";
+    else label.textContent = "🎤 꺼짐";
+    el.disabled = (mode === "unsupported");
+  }
+
+  function setTranscript(text) {
+    var el = document.getElementById("transcript");
+    if (text) {
+      el.textContent = "들리는 말: “" + text + "”";
+      el.classList.add("live");
+    } else {
+      el.textContent = "들리는 말: … (정답을 말해 보세요)";
+      el.classList.remove("live");
+    }
+  }
+
+  function showBanner(msg) {
+    var el = document.getElementById("voice-banner");
+    if (!msg) { el.hidden = true; el.textContent = ""; return; }
+    el.hidden = false;
+    el.textContent = msg;
+  }
+
+  function scheduleRestart(ms) {
+    clearTimeout(restartTimer);
+    restartTimer = setTimeout(function() {
+      if (wantListen && !listening && !micBlocked && state.running) startRecognition();
+    }, ms);
+  }
+
+  function startRecognition() {
+    if (!srSupported || !wantListen || micBlocked || listening) return;
+    try {
+      sr = new SR();
+      sr.lang = "ko-KR";
+      sr.continuous = true;
+      sr.interimResults = true;
+      sr.maxAlternatives = 3;
+
+      sr.onstart = function() {
+        listening = true;
+        netErrors = 0;
+        if (wantListen) setMicState("on");
+      };
+
+      sr.onresult = handleSpeechResult;
+
+      sr.onerror = function(ev) {
+        var err = (ev && ev.error) || "";
+        if (err === "no-speech" || err === "aborted") return; // onend restarts
+        if (err === "not-allowed" || err === "service-not-allowed") {
+          micBlocked = true;
+          wantListen = false;
+          setMicState("blocked");
+          showBanner("마이크 권한이 막혀 있어요. 주소창의 자물쇠(사이트 설정) → 마이크 허용 후 위 🎤 배지를 눌러 다시 켜 주세요. 그동안은 직접 입력·‘정답! (+1)’ 버튼으로 풀 수 있어요.");
+          return;
+        }
+        if (err === "network") {
+          netErrors++;
+          if (netErrors >= 2) {
+            showBanner("음성 인식 서버 연결이 잘 안 돼요. 잠시 후 자동으로 다시 시도할게요 — 직접 입력·버튼으로도 풀 수 있어요.");
+          }
+          return;
+        }
+        if (err === "language-not-supported") {
+          micBlocked = true;
+          wantListen = false;
+          setMicState("blocked");
+          showBanner("이 브라우저는 한국어 음성 인식을 지원하지 않아요. 직접 입력·‘정답! (+1)’ 버튼으로 풀어 주세요.");
+          return;
+        }
+      };
+
+      sr.onend = function() {
+        listening = false;
+        if (wantListen && !micBlocked && state.running) {
+          setMicState("waiting");
+          scheduleRestart(netErrors >= 2 ? 1400 : 350);
+        } else if (micBlocked) {
+          setMicState("blocked");
+        } else {
+          setMicState("off");
+        }
+      };
+
+      sr.start();
+    } catch (err) {
+      listening = false;
+      scheduleRestart(600);
+    }
+  }
+
+  function startVoice() {
+    if (!srSupported) { setMicState("unsupported"); return; }
+    voicePref = true;
+    lsSet(VOICE_KEY, "on");
+    micBlocked = false;
+    wantListen = true;
+    showBanner("");
+    netErrors = 0;
+    setMicState(listening ? "on" : "waiting");
+    if (!listening) startRecognition();
+  }
+
+  function stopVoice() {
+    voicePref = false;
+    lsSet(VOICE_KEY, "off");
+    wantListen = false;
+    clearTimeout(restartTimer);
+    if (sr) { try { sr.onresult = null; sr.onend = null; sr.abort(); } catch (e) {} }
+    sr = null;
+    listening = false;
+    hideVoicePill();
+    setMicState(srSupported ? "off" : "unsupported");
+    setTranscript("");
+  }
+
+  function killRecognition() {
+    wantListen = false;
+    clearTimeout(restartTimer);
+    if (sr) { try { sr.onresult = null; sr.onend = null; sr.abort(); } catch (e) {} }
+    sr = null;
+    listening = false;
+    hideVoicePill();
+  }
+
+  // Debounced restart after a correct/skip stamp so the same spoken word never hits the next question
+  function interruptRecognition(delay) {
+    clearTimeout(restartTimer);
+    if (sr) { try { sr.onresult = null; sr.onend = null; sr.abort(); } catch (e) {} }
+    sr = null;
+    listening = false;
+    if (wantListen && !micBlocked && srSupported) {
+      setMicState("waiting");
+      restartTimer = setTimeout(function() {
+        if (wantListen && !listening && !micBlocked && state.running) startRecognition();
+      }, delay || 1100);
+    }
+  }
+
+  function handleSpeechResult(ev) {
+    if (!ev || !ev.results) return;
+    var cands = [];
+    var interim = "";
+    var start = typeof ev.resultIndex === "number" ? ev.resultIndex : 0;
+    for (var i = start; i < ev.results.length; i++) {
+      var res = ev.results[i];
+      for (var a = 0; a < res.length; a++) {
+        var alt = res[a];
+        var t = (alt && alt.transcript ? alt.transcript : "").trim();
+        if (!t) continue;
+        cands.push(t);
+        if (!res.isFinal) interim += " " + t;
+      }
+    }
+    if (netErrors > 0) { netErrors = 0; showBanner(""); }
+
+    var latest = "";
+    if (cands.length) latest = cands[cands.length - 1];
+    if (latest) setTranscript(latest);
+
+    if (!state.running || state.locked || !cands.length) return;
+    var item = state.deck[state.idx];
+    if (!item) return;
+    // 1) A real answer always wins over voice commands.
+    var hit = findMatch(cands, item);
+    if (hit) {
+      state.heardText = hit;
+      markCorrect("voice");
+      return;
+    }
+    // 2) Voice commands: 패스 / 힌트 (only when not an answer and not locked).
+    var action = findVoiceAction(cands);
+    if (action) {
+      if (action.type === "pass") {
+        state.heardText = action.word;
+        showVoicePill("🎤 “" + action.word + "” 들었어요!");
+        markSkip("voice"); // locks + debounces recognition via showStamp()
+        return;
+      }
+      if (action.type === "hint") {
+        var now = Date.now();
+        if (now - lastHintVoiceAt < 1500) return; // interim results must not trigger twice
+        lastHintVoiceAt = now;
+        var revealed = false;
+        if (action.mode === "category") {
+          if (!state.hintCatShown) revealed = showCategoryHint();
+        } else if (action.mode === "chosung") {
+          if (!state.hintChosungShown) revealed = showChosungHint();
+        } else {
+          // “힌트”·“문장힌트”: 은은한 문장 힌트만 — 초성은 “초성”이라고 말할 때만
+          revealed = showHintAuto();
+        }
+        if (revealed) showVoicePill("🎤 “" + action.word + "” 들었어요!");
+        return;
+      }
+    }
+    if (interim) {
+      // keep the live transcript visible even mid-sentence
+      setTranscript(interim.trim());
+    }
+  }
+
+  // ============================================================
+  // 7. ANSWER MATCHING
+  // ============================================================
+  function targetsOf(item) {
+    var arr = [item.name].concat(item.aliases || []);
+    return arr.map(normalize).filter(function(x) { return !!x; });
+  }
+
+  // Sentence particles / filler words stripped for VOICE matching only (never for typing).
+  var VOICE_PREFIXES = ["정답은", "정답이", "정답", "답은", "이거", "그거", "저거", "이건", "그건", "저건", "이게", "그게", "저게", "혹시", "아마", "문제는"];
+  var VOICE_ENDINGS = ["이에요", "예요", "이요", "이야", "인가요", "인듯", "입니다", "인가", "이지", "이네", "야", "네", "정답"];
+  // Words that make the adjacent token a DIFFERENT / more specific item (e.g. "골드 키위" must not match "키위").
+  var VOICE_VARIANT_PREFIXES = ["골드", "그린", "청", "샤인", "애플", "매운", "누드", "꿀", "황도", "유기농", "초코", "천도", "납작", "단", "홍", "레드", "천혜", "한라", "거봉"];
+  var VOICE_VARIANT_SUFFIXES = ["우유", "잼", "즙", "주스", "화채", "쿠키", "초코", "어니언", "콘스프", "아몬드", "오리지널", "매운맛", "버터칩", "칩"];
+
+  function stripVoiceEnding(t) {
+    for (var i = 0; i < VOICE_ENDINGS.length; i++) {
+      var e = VOICE_ENDINGS[i];
+      if (t.length > e.length && t.slice(-e.length) === e) return t.slice(0, -e.length);
+    }
+    return t;
+  }
+
+  function stripVoiceContext(s) {
+    var guard = 0, changed = true;
+    while (changed && guard < 8) {
+      changed = false;
+      for (var i = 0; i < VOICE_PREFIXES.length; i++) {
+        var p = VOICE_PREFIXES[i];
+        if (s.length > p.length && s.indexOf(p) === 0) { s = s.slice(p.length); changed = true; break; }
+      }
+      for (var j = 0; j < VOICE_ENDINGS.length; j++) {
+        var e = VOICE_ENDINGS[j];
+        if (s.length > e.length && s.slice(-e.length) === e) { s = s.slice(0, -e.length); changed = true; break; }
+      }
+      guard++;
+    }
+    return s;
+  }
+
+  // Strict voice match: exact equality only (whole utterance minus fillers, or an exact token). NEVER substring.
+  function voiceMatchesTarget(raw, targets) {
+    var text = String(raw || "");
+    var whole = normalize(text);
+    if (whole && (targets.indexOf(whole) !== -1 || targets.indexOf(stripVoiceContext(whole)) !== -1)) return true;
+    var toks = text.split(/\s+/).map(normalize).filter(function(x) { return !!x; });
+    for (var i = 0; i < toks.length; i++) {
+      var tok = toks[i];
+      var cand = stripVoiceEnding(tok);
+      if (targets.indexOf(tok) === -1 && targets.indexOf(cand) === -1) continue;
+      // Reject compound variant phrases like "골드 키위" / "딸기 우유" / "매운 새우깡".
+      var prev = i > 0 ? stripVoiceEnding(toks[i - 1]) : "";
+      var next = i + 1 < toks.length ? stripVoiceEnding(toks[i + 1]) : "";
+      if (prev && VOICE_VARIANT_PREFIXES.indexOf(prev) !== -1) continue;
+      if (next && VOICE_VARIANT_SUFFIXES.indexOf(next) !== -1) continue;
+      return true;
+    }
+    return false;
+  }
+
+  function findMatch(texts, item) {
+    var targets = targetsOf(item);
+    for (var i = 0; i < texts.length; i++) {
+      if (voiceMatchesTarget(texts[i], targets)) return String(texts[i]).trim();
+    }
+    return null;
+  }
+
+  // Typing is strict exact equality (spaces/punctuation ignored) against the name + pronunciation-only aliases.
+  function matchesTyped(text, item) {
+    var t = normalize(text);
+    if (!t) return false;
+    return targetsOf(item).indexOf(t) !== -1;
+  }
+
+  function matchesItem(texts, item) {
+    return findMatch(texts, item) !== null;
+  }
+
+  // Voice shortcut commands (checked only after the real answer misses)
+  function findVoiceAction(texts) {
+    for (var i = 0; i < texts.length; i++) {
+      var t = normalize(texts[i]);
+      if (!t) continue;
+      // 패스 commands
+      for (var p = 0; p < PASS_COMMANDS.length; p++) {
+        var pc = normalize(PASS_COMMANDS[p]);
+        if (pc && t.indexOf(pc) !== -1) return { type: "pass", word: PASS_COMMANDS[p] };
+      }
+      // 힌트 commands: 분류·초성은 말할 때만, 힌트·문장힌트 → 은은한 문장 힌트 먼저
+      for (var h = 0; h < HINT_COMMANDS.length; h++) {
+        var hc = normalize(HINT_COMMANDS[h]);
+        if (!hc || t.indexOf(hc) === -1) continue;
+        var isCat = HINT_COMMANDS[h].indexOf("분류") !== -1;
+        var isCho = HINT_COMMANDS[h].indexOf("초성") !== -1;
+        var isSent = HINT_COMMANDS[h].indexOf("문장") !== -1;
+        return {
+          type: "hint",
+          word: isCat ? "분류 힌트" : (isCho ? "초성 힌트" : "힌트"),
+          mode: isCat ? "category" : (isCho ? "chosung" : (isSent ? "sentence" : "auto"))
+        };
+      }
+    }
+    return null;
+  }
+
+  // ============================================================
+  // 8. START SCREEN RENDERING
+  // ============================================================
+  function renderRemainNote() {
+    var el = document.getElementById("remain-note");
+    if (!el) return;
+    var c = CATEGORIES.animal;
+    var total = catIds().length;
+    var seen = getSeen();
+    var remain = Math.max(0, total - seen.length);
+    var p = PACES[state.pace];
+    var msg;
+    if (remain === 0) {
+      msg = c.name + " · 남은 새 문제: 0개 — 한 바퀴 다 돌았어요! 시작하면 새로 섞어요 🎲";
+    } else if (p.count === 0) {
+      msg = c.name + " · 남은 새 문제: " + remain + "개 — 다 나오면 자동으로 새로 섞어요!";
+    } else if (remain < p.count) {
+      msg = c.name + " · 남은 새 문제: " + remain + "개 — 이번 판은 겹치지 않게 " + remain + "문제만 나와요!";
+    } else {
+      msg = c.name + " · 남은 새 문제: " + remain + "개 (한 번 나온 문제는 " + total + "개 다 돌 때까지 안 나와요!)";
+    }
+    el.textContent = msg;
+  }
+
+  function renderSnackPanel() {
+    var ids = catIds();
+    var seen = getSeen();
+    var remain = Math.max(0, ids.length - seen.length);
+    var best = getBest(state.pace);
+    document.getElementById("animal-remain").textContent = "남은 새 문제: " + remain + "개";
+    document.getElementById("animal-dots").innerHTML = ids.map(function(id) {
+      return '<span class="dot' + (seen.indexOf(id) !== -1 ? " on" : "") + '"></span>';
+    }).join("");
+    document.getElementById("animal-conquest").textContent = "정복률 " + seen.length + " / " + ids.length;
+    document.getElementById("animal-best").textContent = best > 0 ? ("최고 " + best + "점 · " + PACES[state.pace].label) : "아직 기록 없음";
+    renderRemainNote();
+  }
+
+  function renderPaceButtons() {
+    Array.prototype.forEach.call(document.querySelectorAll("#pace-row .seg-btn"), function(b) {
+      b.classList.toggle("selected", b.getAttribute("data-pace") === state.pace);
+    });
+    var p = PACES[state.pace];
+    var timeTxt = p.time === 60 ? "60초" : (p.time >= 60 ? Math.floor(p.time / 60) + "분" + (p.time % 60 ? " " + (p.time % 60) + "초" : "") : p.time + "초");
+    document.getElementById("pace-note").textContent = p.label + " · " + timeTxt;
+  }
+
+  function updateVoiceNotice() {
+    var el = document.getElementById("voice-notice");
+    if (!el) return;
+    var ua = navigator.userAgent || "";
+    var isKakao = /KAKAOTALK/i.test(ua);
+    var msgs = [];
+    if (isKakao) {
+      msgs.push('<div class="notice-warn">💬 카카오톡 인앱 브라우저에서는 마이크가 안 될 수 있어요. <b>Chrome</b>·<b>Safari</b>에서 열어 주세요! (직접 입력·버튼은 지금도 돼요.)</div>');
+    }
+    if (!srSupported) {
+      msgs.push('<div class="notice-warn">⚠️ 이 브라우저에서는 음성 인식을 쓸 수 없어요. 직접 입력하거나 ‘정답! (+1)’ 버튼으로 풀 수 있어요. <b>Android Chrome</b>·<b>Safari</b>에서는 말로 맞히기가 돼요!</div>');
+    } else if (location.protocol === "file:" || window.isSecureContext === false) {
+      msgs.push('<div class="notice-warn">📂 지금은 파일(file://)로 열려 있어요. 마이크는 <b>HTTPS 주소</b>에서 열 때 켜져요 — 지금은 직접 입력·버튼으로 풀어 주세요!</div>');
+    } else {
+      msgs.push('<div class="notice-ok">🎤 이 브라우저에서 음성 인식을 쓸 수 있어요! 시작 버튼을 누르고 마이크를 <b>허용</b>해 주세요.</div>');
+    }
+    el.hidden = false;
+    el.innerHTML = msgs.join("");
+  }
+
+  function showScreen(id) {
+    Array.prototype.forEach.call(document.querySelectorAll(".screen"), function(el) {
+      el.classList.remove("active");
+    });
+    document.getElementById(id).classList.add("active");
+    window.scrollTo(0, 0);
+  }
+
+  // ============================================================
+  // 9. GAME FLOW
+  // ============================================================
+  function updateHud() {
+    document.getElementById("hud-time").textContent = formatTime(state.timeLeft);
+    document.getElementById("hud-score").textContent = "정답 " + state.score;
+    var pct = state.totalTime ? Math.max(0, (state.timeLeft / state.totalTime) * 100) : 0;
+    var bar = document.getElementById("timer-bar");
+    bar.style.width = pct + "%";
+    var lowThreshold = Math.min(15, state.totalTime * 0.25);
+    if (state.timeLeft <= lowThreshold) bar.classList.add("low");
+    else bar.classList.remove("low");
+  }
+
+  function startGame() {
+    var p = PACES[state.pace];
+    var cat = state.cat;
+    clearInterval(state.timerId);
+    killRecognition();
+    getAudio(); // unlock audio inside the user gesture
+
+    var ids = drawCharacters(p.count === 0 ? 10 : p.count);
+    state.deck = ids.map(itemById);
+    state.idx = 0;
+    state.score = 0;
+    state.streak = 0;
+    state.bestStreak = 0;
+    state.totalTime = p.time;
+    state.timeLeft = p.time;
+    state.history = [];
+    state.locked = false;
+    state.running = true;
+    state.heardText = "";
+
+    document.getElementById("hud-topic").textContent = CATEGORIES.animal.name + " 50종";
+    showBanner("");
+    updateHud();
+    showScreen("screen-game");
+    renderQuestion();
+
+    var wantCount = p.count === 0 ? 10 : p.count;
+    if (drawInfo.reset) showToast("한 바퀴 다 돌았어요! 새로 섞었어요.");
+    else if (ids.length < wantCount) showToast(
+      p.count === 0
+        ? "남은 새 문제 " + ids.length + "개부터 나와요 — 다 나오면 새로 섞어요!"
+        : "남은 새 문제 " + ids.length + "개 — 겹치지 않게 " + ids.length + "문제만 나와요!"
+    );
+
+    state.timerId = setInterval(tick, 1000);
+
+    if (srSupported && voicePref) startVoice();
+    else if (!srSupported) setMicState("unsupported");
+    else setMicState("off");
+  }
+
+  function tick() {
+    if (!state.running) return;
+    if (state.locked) return; // pause countdown while the "정답!" stamp is on screen
+    state.timeLeft -= 1;
+    if (state.timeLeft <= 0) {
+      state.timeLeft = 0;
+      updateHud();
+      finishGame("time");
+      return;
+    }
+    updateHud();
+  }
+
+  function showCategoryHint() {
+    if (state.locked || !state.running) return false;
+    var item = state.deck[state.idx];
+    if (!item || !item.group) return false;
+    document.getElementById("hint-text").textContent = "분류: " + item.group + " 중 하나!";
+    state.hintCatShown = true;
+    return true;
+  }
+
+  function showSentenceHint() {
+    if (state.locked || !state.running) return false;
+    var item = state.deck[state.idx];
+    if (!item || !item.sentenceHint) return false;
+    document.getElementById("hint-text").textContent = "💡 " + item.sentenceHint;
+    state.hintSentenceShown = true;
+    return true;
+  }
+
+  // “힌트”(auto): 은은한 문장 힌트만. 초성은 “초성”이라고 말하거나 🔤 초성 버튼을 눌렀을 때만.
+  function showHintAuto() {
+    if (state.locked || !state.running) return false;
+    var item = state.deck[state.idx];
+    if (!item || !item.sentenceHint) return false;
+    if (state.hintSentenceShown) return false;
+    return showSentenceHint();
+  }
+
+  function showChosungHint() {
+    if (state.locked || !state.running) return false;
+    var item = state.deck[state.idx];
+    if (!item) return false;
+    document.getElementById("hint-text").textContent = "초성: " + item.chosung;
+    state.hintChosungShown = true;
+    return true;
+  }
+
+  function renderQuestion() {
+    if (!state.running) return;
+    if (state.timeLeft <= 0) { finishGame("time"); return; }
+    var p = PACES[state.pace];
+
+    if (state.idx >= state.deck.length) {
+      if (p.count !== 0) { finishGame("done"); return; }
+      // 60s speed: draw a fresh cycle (strictly unseen first)
+      var nextIds = drawCharacters(10);
+      if (drawInfo.reset) showToast("한 바퀴 다 돌았어요! 새로 섞었어요.");
+      var lastId = state.deck[state.deck.length - 1].id;
+      if (nextIds.length > 1 && nextIds[0] === lastId) {
+        var tmp = nextIds[0]; nextIds[0] = nextIds[1]; nextIds[1] = tmp;
+      }
+      state.deck = state.deck.concat(nextIds.map(itemById));
+    }
+
+    var item = state.deck[state.idx];
+    markSeen(item.id);
+    state.heardText = "";
+    state.locked = false;
+    state.hintChosungShown = false;
+    state.hintSentenceShown = false;
+    state.hintCatShown = false;
+    lastHintVoiceAt = 0;
+    hideVoicePill();
+
+    var img = document.getElementById("char-img");
+    img.src = item.img;
+    img.alt = "의인화 캐릭터";
+    img.classList.remove("pop");
+    void img.offsetWidth;
+    img.classList.add("pop");
+
+    document.getElementById("hint-text").textContent = "";
+    document.getElementById("feedback-line").textContent = "";
+    document.getElementById("answer-input").value = "";
+    document.getElementById("stamp").className = "stamp";
+    document.getElementById("stamp-heard").textContent = "";
+
+    document.getElementById("hud-progress").textContent = p.count === 0
+      ? (state.idx + 1) + "번째 문제"
+      : (state.idx + 1) + " / " + state.deck.length;
+
+    setTranscript("");
+    showBanner("");
+  }
+
+  function showStamp(kind, item) {
+    var stamp = document.getElementById("stamp");
+    stamp.className = "stamp show" + (kind === "skip" ? " skip" : "");
+    document.getElementById("stamp-big").textContent = kind === "ok" ? "정답!" : "정답 공개";
+    document.getElementById("stamp-sub").textContent = item.name;
+    document.getElementById("stamp-tags").textContent = item.tags;
+    var heardEl = document.getElementById("stamp-heard");
+    if (state.heardText) heardEl.textContent = "🎤 “" + state.heardText + "” 들었어요!";
+    else heardEl.textContent = "";
+
+    var delay = kind === "ok" ? 950 : 1150;
+    if (wantListen) interruptRecognition(delay + 150);
+
+    setTimeout(function() {
+      stamp.className = "stamp";
+      state.idx += 1;
+      if (!state.running) return;
+      renderQuestion();
+    }, delay);
+  }
+
+  function markCorrect(source) {
+    if (state.locked || !state.running) return;
+    state.locked = true;
+    var item = state.deck[state.idx];
+    state.score += 1;
+    state.streak += 1;
+    if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+    state.history.push({ item: item, ok: true, via: source || "manual" });
+
+    var sc = document.getElementById("hud-score");
+    sc.textContent = "정답 " + state.score;
+    sc.classList.remove("pop");
+    void sc.offsetWidth;
+    sc.classList.add("pop");
+
+    playChime("ok");
+    confetti(18);
+    showStamp("ok", item);
+  }
+
+  function markSkip(source) {
+    if (state.locked || !state.running) return;
+    state.locked = true;
+    var item = state.deck[state.idx];
+    state.streak = 0;
+    state.history.push({ item: item, ok: false, via: source === "voice" ? "voice" : (source === "reveal" ? "reveal" : "skip") });
+    playChime("no");
+    showStamp("skip", item);
+  }
+
+  function checkTyped() {
+    if (state.locked || !state.running) return;
+    var inp = document.getElementById("answer-input");
+    var val = inp.value;
+    if (!normalize(val)) return;
+    var item = state.deck[state.idx];
+    if (matchesTyped(val, item)) {
+      state.heardText = "";
+      markCorrect("type");
+    } else {
+      playChime("no");
+      document.getElementById("feedback-line").textContent = "아쉬워요! 딱 그 이름으로 다시 말하거나 힌트를 봐요";
+      inp.classList.remove("shake");
+      void inp.offsetWidth;
+      inp.classList.add("shake");
+      inp.select();
+    }
+  }
+
+  function quitGame() {
+    state.running = false;
+    state.locked = true;
+    clearInterval(state.timerId);
+    killRecognition();
+    hideToast();
+    setMicState(srSupported ? "off" : "unsupported");
+    renderSnackPanel();
+    showScreen("screen-start");
+  }
+
+  function finishGame(reason) {
+    if (!state.running) return;
+    state.running = false;
+    state.locked = true;
+    state.lastReason = reason;
+    clearInterval(state.timerId);
+    killRecognition();
+    hideToast();
+    setMicState(srSupported ? "off" : "unsupported");
+    setTranscript("");
+
+    var p = PACES[state.pace];
+    var res = saveBest(state.pace, state.score);
+    var total = state.history.length || 1;
+    var acc = Math.round((state.score / total) * 100);
+
+    document.getElementById("result-badge").textContent = reason === "time" ? "⏰ 시간 종료!" : "🎉 완주 성공!";
+    document.getElementById("result-score").textContent = state.score + "점";
+    document.getElementById("stat-acc").textContent = acc + "%";
+    document.getElementById("stat-streak").textContent = state.bestStreak + "연속";
+    document.getElementById("stat-best").textContent = res.best + "점";
+    document.getElementById("stat-best-label").textContent = "최고 기록 (" + CATEGORIES[state.cat].short + "·" + p.label + ")";
+    document.getElementById("best-new").hidden = !res.isNew;
+
+    var msg;
+    if (state.score === 0) msg = "다음 판은 안 본 캐릭터가 새로 나와요! 한 명만 맞혀도 반은 성공이에요 ㅎㅎ";
+    else if (acc >= 85) msg = "말로 척척! 눈썰미도 말발도 대박이시네요 🎉";
+    else if (acc >= 55) msg = "꽤 감이 좋은데요? 색과 분위기만 봐도 슬슬 보이시죠!";
+    else msg = "은근히 헷갈리죠? 이게 느낌만 살린 의인화의 묘미예요 ㅎㅎ";
+    document.getElementById("result-comment").textContent = msg;
+
+    var seen = getSeen();
+    var catTotal = catIds().length;
+    document.getElementById("result-conquest").textContent =
+      CATEGORIES[state.cat].name + " 정복률 " + seen.length + " / " + catTotal + (seen.length >= catTotal ? " · 완전 정복! 🏆" : "");
+
+    var list = document.getElementById("review-list");
+    list.innerHTML = state.history.map(function(h) {
+      var badge = h.ok
+        ? '<span class="tag-ok">' + (h.via === "voice" ? "🎤 정답" : (h.via === "type" ? "⌨️ 정답" : "정답")) + '</span>'
+        : '<span class="tag-skip">' + (h.via === "reveal" ? "정답 보기" : "패스") + '</span>';
+      return '<div class="review-item">' +
+        '<img class="review-thumb" src="' + h.item.img + '" alt="' + h.item.name + '">' +
+        '<div class="review-info">' +
+          '<div class="review-name">' + h.item.name + '</div>' +
+          '<div class="review-tags">' + h.item.tags + '</div>' +
+        '</div>' + badge +
+      '</div>';
+    }).join("");
+
+    playChime(reason === "time" ? "time" : "done");
+    renderSnackPanel();
+    showScreen("screen-result");
+  }
+
+  // ============================================================
+  // 10. EVENTS + INIT
+  // ============================================================
+  Array.prototype.forEach.call(document.querySelectorAll("#pace-row .seg-btn"), function(btn) {
+    btn.addEventListener("click", function() {
+      state.pace = btn.getAttribute("data-pace");
+      renderPaceButtons();
+      renderSnackPanel();
+    });
+  });
+
+  document.getElementById("btn-start").addEventListener("click", startGame);
+  document.getElementById("btn-replay").addEventListener("click", startGame);
+  document.getElementById("btn-home").addEventListener("click", function() {
+    renderSnackPanel();
+    showScreen("screen-start");
+  });
+  document.getElementById("btn-quit").addEventListener("click", quitGame);
+
+  document.getElementById("mic-badge").addEventListener("click", function() {
+    if (!srSupported || !state.running) return;
+    if (wantListen) stopVoice();
+    else startVoice();
+  });
+
+  document.getElementById("btn-hint-1").addEventListener("click", function() {
+    showHintAuto();
+  });
+
+  document.getElementById("btn-hint-2").addEventListener("click", function() {
+    showChosungHint();
+  });
+
+  document.getElementById("btn-hint-3").addEventListener("click", function() {
+    showCategoryHint();
+  });
+
+  document.getElementById("btn-skip").addEventListener("click", function() {
+    state.heardText = "";
+    markSkip("button");
+  });
+  document.getElementById("btn-reveal").addEventListener("click", function() {
+    state.heardText = "";
+    markSkip("reveal");
+  });
+  document.getElementById("btn-correct").addEventListener("click", function() {
+    state.heardText = "";
+    markCorrect("manual");
+  });
+  document.getElementById("btn-submit").addEventListener("click", checkTyped);
+  document.getElementById("answer-input").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") { e.preventDefault(); checkTyped(); }
+  });
+
+  document.getElementById("btn-reset").addEventListener("click", function() {
+    if (!window.confirm("이 기기에 저장된 정복률과 최고 기록을 모두 지울까요?")) return;
+    lsKeys().forEach(function(k) { if (k.indexOf(KEY) === 0) lsDel(k); });
+    voicePref = true;
+    micBlocked = false;
+    renderSnackPanel();
+    renderPaceButtons();
+    updateVoiceNotice();
+  });
+
+  // Small debug hook for automated checks (harmless in production)
+  window.__pvq = {
+    state: state,
+    ITEMS: ITEMS,
+    PACES: PACES,
+    drawCharacters: drawCharacters,
+    getSeen: getSeen,
+    markSeen: markSeen,
+    normalize: normalize,
+    findMatch: findMatch,
+    matchesItem: matchesItem,
+    matchesTyped: matchesTyped,
+    voiceMatchesTarget: voiceMatchesTarget,
+    targetsOf: targetsOf,
+    findVoiceAction: findVoiceAction,
+    showSentenceHint: showSentenceHint,
+    showHintAuto: showHintAuto,
+    showChosungHint: showChosungHint,
+    showCategoryHint: showCategoryHint,
+    PASS_COMMANDS: PASS_COMMANDS,
+    HINT_COMMANDS: HINT_COMMANDS,
+    getDrawInfo: function() { return drawInfo; },
+    KEYS: { seen: SEEN_KEY, last: LAST_KEY, voice: VOICE_KEY, prefix: KEY },
+    showToast: showToast
+  };
+
+  renderPaceButtons();
+  renderSnackPanel();
+  updateVoiceNotice();
+  setMicState(srSupported ? "off" : "unsupported");
+})();
+</script>
+</body>
+</html>
