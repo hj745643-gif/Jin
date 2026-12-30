@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#FFF6D6">
-<title>🍓 과일 의인화 음성 퀴즈 (40종)</title>
+<title>🍓 과일 의인화 음성 퀴즈 (37종)</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍓%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -158,7 +158,7 @@ body {
   gap: 10px;
 }
 
-/* 과일 40종 전용 요약 패널 (이미지 없음 — 스포일러 0) */
+/* 과일 37종 전용 요약 패널 (이미지 없음 — 스포일러 0) */
 .fruit-panel {
   background: var(--surface);
   border: 2.5px solid var(--border);
@@ -891,22 +891,22 @@ body {
   <section id="screen-start" class="screen active">
     <div class="hero">
       <div class="hero-badge">🎤 말로 맞히는 의인화 퀴즈</div>
-      <h1>🍓 과일 의인화 음성 퀴즈 (40종)</h1>
+      <h1>🍓 과일 의인화 음성 퀴즈 (37종)</h1>
       <p>옷·머리·분위기만 보고 과일 이름을 소리 내어 외쳐 보세요!</p>
-      <div class="hero-edition">과일 40종 전용 · 은은한 문장 힌트 · 실사 화보 에디션 ✨</div>
+      <div class="hero-edition">과일 37종 전용 · 은은한 문장 힌트 · 실사 화보 에디션 ✨</div>
     </div>
 
     <div class="fruit-panel" id="fruit-panel">
       <div class="fruit-panel-head">
         <div class="cat-emoji" aria-hidden="true">🍓</div>
         <div class="fruit-panel-info">
-          <div class="cat-name">과일 40종</div>
-          <div class="cat-remain" id="fruit-remain">남은 새 문제: 40개</div>
+          <div class="cat-name">과일 37종</div>
+          <div class="cat-remain" id="fruit-remain">남은 새 문제: 37개</div>
         </div>
       </div>
       <div class="cat-dots" id="fruit-dots" aria-hidden="true"></div>
       <div class="fruit-panel-foot">
-        <span class="cat-meta" id="fruit-conquest">정복률 0 / 40</span>
+        <span class="cat-meta" id="fruit-conquest">정복률 0 / 37</span>
         <span class="cat-best" id="fruit-best">아직 기록 없음</span>
       </div>
     </div>
@@ -927,14 +927,14 @@ body {
     <div class="panel">
       <div class="panel-title">
         <span>🎤 말로 맞히는 방법</span>
-        <span class="panel-sub">과일 40종 전용!</span>
+        <span class="panel-sub">과일 37종 전용!</span>
       </div>
       <ol class="how-list">
         <li>시작하면 위쪽 <b>🎤 듣는 중</b> 배지가 켜져요. 안 되면 배지를 톡 누르세요.</li>
         <li>과일 이름을 <b>정확히</b> 말하는 순간 <b>정답!</b> 처리되고 바로 다음 문제로 넘어가요. (“골드키위”는 키위 정답이 아니에요!)</li>
         <li><b>“힌트”</b>는 은은한 <b>문장 힌트</b>, <b>“초성”</b>은 말할 때만 초성이 나와요. <b>“패스”</b>·<b>“스킵”</b>·<b>“넘겨”</b>·<b>“모르겠어”</b>도 말로 돼요!</li>
         <li>안 들리면 <b>💡 힌트</b> · 직접 입력 · <b>정답! (+1)</b> 버튼도 돼요. 초성은 <b>🔤 초성</b>, 정답 공개는 <b>👀 정답 보기</b>를 눌러요.</li>
-        <li>한 번 나온 과일은 <b>40종을 다 돌 때까지</b> 다시 안 나와요 (팀이 바뀌어도 겹침 0!).</li>
+        <li>한 번 나온 과일은 <b>37종을 다 돌 때까지</b> 다시 안 나와요 (팀이 바뀌어도 겹침 0!).</li>
       </ol>
       <div class="voice-tip">🎤 “정답” · “힌트” · “초성” · “패스” 말로 바로 조작!</div>
       <div class="voice-tip">📱 카카오톡 인앱 브라우저에서는 마이크가 안 될 수 있어요 — Chrome·Safari로 열어 주세요.</div>
@@ -972,7 +972,7 @@ body {
 
     <div class="stage" id="stage">
       <div class="stage-top">
-        <span id="hud-topic">🍓 과일 40종</span>
+        <span id="hud-topic">🍓 과일 37종</span>
         <span id="hud-progress">1 / 6</span>
       </div>
 
@@ -1030,7 +1030,7 @@ body {
           <span class="new-badge" id="best-new" hidden>NEW</span>
         </div>
       </div>
-      <div class="conquest-line" id="result-conquest">🍓 과일 정복률 0 / 40</div>
+      <div class="conquest-line" id="result-conquest">🍓 과일 정복률 0 / 37</div>
     </div>
 
     <div class="result-actions">
@@ -1056,7 +1056,7 @@ body {
   };
 
   var ITEMS = [
-    // ---- 🍓 과일 40종 전용 (../assets/fruit_*.jpg 공유) ----
+    // ---- 🍓 과일 37종 전용 (../assets/fruit_*.jpg 공유) ----
     { id: "watermelon", cat: "fruit", name: "수박", aliases: [], img: "../assets/fruit_watermelon.jpg", chosung: "ㅅㅂ", tags: "#초록줄무늬가디건 #빨간탑 #까만물방울단추", sentenceHint: "여름 소풍 자리에서 덩치 하나로 존재감을 뽐내는 초록빛 친구예요." },
     { id: "strawberry", cat: "fruit", name: "딸기", aliases: [], img: "../assets/fruit_strawberry.jpg", chosung: "ㄸㄱ", tags: "#금빛씨알주근깨 #초록별깃 #글로시베리립", sentenceHint: "봄 디저트 위에 단골로 올라가는, 작고 빨간 점박이 친구예요." },
     { id: "banana", cat: "fruit", name: "바나나", aliases: [], img: "../assets/fruit_banana.jpg", chosung: "ㅂㄴㄴ", tags: "#껍질처럼벌어진옐로코트 #버터크림터틀 #블론드머리", sentenceHint: "길쭉한 몸매에 노란 코트, 껍질을 벗기면 부드러운 속살이 나와요." },
@@ -1085,7 +1085,6 @@ body {
     { id: "apricot", cat: "fruit", name: "살구", aliases: [], img: "../assets/fruit_apricot.jpg", chosung: "ㅅㄱ", tags: "#살짝구운살구빛 #황금주근깨 #나무단추", sentenceHint: "봄 햇살에 살짝 구워지듯 노랗게 익는, 향긋하고 달콤한 주황빛 친구예요." },
     { id: "dragonfruit", cat: "fruit", name: "용과", aliases: [], img: "../assets/fruit_dragonfruit.jpg", chosung: "ㅇㄱ", tags: "#핫핑크비대칭깃 #순백셔츠 #검은깨도트", sentenceHint: "핫핑크 겉옷 안에 검은깨 같은 점이 박힌 하얀 속살이 있어요." },
     { id: "greengrape", cat: "fruit", name: "청포도", aliases: [], img: "../assets/fruit_greengrape.jpg", chosung: "ㅊㅍㄷ", tags: "#투명연두구슬핀 #하얀린넨 #청량빛", sentenceHint: "하얀 린넨 위로 연둣빛 구슬이 반짝, 작고 싱그러운 송이예요." },
-    { id: "hallabong", cat: "fruit", name: "한라봉", aliases: [], img: "../assets/fruit_hallabong.jpg", chosung: "ㅎㄹㅂ", tags: "#봉긋올림머리 #주황퍼퍼자켓 #제주감성", sentenceHint: "작은 산처럼 솟은 올림머리, 주황 퍼 코트의 제주 친구예요." },
     { id: "papaya", cat: "fruit", name: "파파야", aliases: [], img: "../assets/fruit_papaya.jpg", chosung: "ㅍㅍㅇ", tags: "#올리브자켓 #살몬오렌지실크 #검은진주목걸이", sentenceHint: "올리브 재킷에 검은 진주 목걸이, 속살이 부드러운 열대 친구예요." },
     { id: "shinemuscat", cat: "fruit", name: "샤인머스캣", aliases: ["샤인머스켓"], img: "../assets/fruit_shinemuscat.jpg", chosung: "ㅅㅇㅁㅅㅋ", tags: "#옥빛진주귀걸이 #유광옥빛새틴 #하이포니테일", sentenceHint: "한 알이 묵직하고 껍질째 아삭하게 씹히는, 향긋한 옥빛 친구예요." },
     { id: "kyoho", cat: "fruit", name: "거봉", aliases: [], img: "../assets/fruit_kyoho.jpg", chosung: "ㄱㅂ", tags: "#잉크퍼플벨벳 #뽀얀과분가루 #로열업두", sentenceHint: "뽀얀 가루가 앉은 진보랏빛 큰 알, 벗겨 먹는 진한 맛이에요." },
@@ -1095,8 +1094,6 @@ body {
     { id: "applemango", cat: "fruit", name: "애플망고", aliases: [], img: "../assets/fruit_applemango.jpg", chosung: "ㅇㅍㅁㄱ", tags: "#루비홍조보브 #노을오렌지그라데이션 #동글볼", sentenceHint: "볼은 발그레 붉고 아랫부분은 노을빛으로 번지는 열대 친구예요." },
     { id: "hongsi", cat: "fruit", name: "홍시", aliases: [], img: "../assets/fruit_hongsi.jpg", chosung: "ㅎㅅ", tags: "#젤리오렌지슬립 #나른한기댐 #앰버조명", sentenceHint: "이빨보다 숟가락이 먼저 떠오르는, 말랑말랑한 가을 디저트 같아요." },
     { id: "dangam", cat: "fruit", name: "단감", aliases: [], img: "../assets/fruit_dangam.jpg", chosung: "ㄷㄱ", tags: "#각진오렌지재킷 #흰칼라 #손가락딱", sentenceHint: "가을 과일 중에서도 특히 반듯하고 아삭한 인상이 강해요." },
-    { id: "cheonhyehyang", cat: "fruit", name: "천혜향", aliases: [], img: "../assets/fruit_cheonhyehyang.jpg", chosung: "ㅊㅎㅎ", tags: "#매끈로우번 #얇은오렌지실크 #향기잔상", sentenceHint: "껍질이 얇고 매끈한데 냄새가 멀리 퍼지는, 봄의 주황빛 친구예요." },
-    { id: "redhyang", cat: "fruit", name: "레드향", aliases: [], img: "../assets/fruit_redhyang.jpg", chosung: "ㄹㄷㅎ", tags: "#다홍퀼팅코트 #울퉁불퉁패딩 #붉은조명", sentenceHint: "다홍빛 얼굴이 울퉁불퉁하고 넓적한, 당도 높은 겨울 친구예요." },
   ];
 
   var PACES = {
@@ -1217,7 +1214,7 @@ body {
   // ============================================================
   // 4. NON-REPEAT ROTATION (localStorage — fruit-only page, own keys)
   // ============================================================
-  function getSeen() { return parseArr(lsGet(SEEN_KEY)); }          // oldest -> newest
+  function getSeen() { return parseArr(lsGet(SEEN_KEY)).filter(function(id) { return !!itemById(id); }); } // oldest -> newest (removed ids ignored)
   function setSeen(arr) { lsSet(SEEN_KEY, JSON.stringify(arr)); }
   function getLastDeck() { return parseArr(lsGet(LAST_KEY)); }
   function setLastDeck(arr) { lsSet(LAST_KEY, JSON.stringify(arr)); }
@@ -1798,7 +1795,7 @@ body {
     state.running = true;
     state.heardText = "";
 
-    document.getElementById("hud-topic").textContent = CATEGORIES[cat].name + " 40종";
+    document.getElementById("hud-topic").textContent = CATEGORIES[cat].name + " " + catIds().length + "종";
     showBanner("");
     updateHud();
     showScreen("screen-game");
