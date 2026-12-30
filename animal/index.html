@@ -1085,7 +1085,7 @@ body {
     { id: "shark", cat: "animal", name: "상어", aliases: [], img: "../assets/animal_shark.jpg", chosung: "ㅅㅇ", group: "바다·물가 생물", tags: "#차가운회색수트 #날카로운흰깃 #서늘한정면", sentenceHint: "차가운 회색 정장에 하얀 날카로운 깃, 눈빛이 서늘해요." },
     { id: "octopus", cat: "animal", name: "문어", aliases: [], img: "../assets/animal_octopus.jpg", chosung: "ㅁㅇ", group: "바다·물가 생물", tags: "#여덟갈래자줏빛리본 #버건디벨벳 #원형시퀸흡반", sentenceHint: "여덟 갈래 자줏빛 리본을 사방으로 펼쳐 춤을 춰요." },
     { id: "squid", cat: "animal", name: "오징어", aliases: [], img: "../assets/animal_squid.jpg", chosung: "ㅇㅈㅇ", group: "바다·물가 생물", tags: "#아이보리삼각망토 #길게늘어진리본 #물속부유", sentenceHint: "아이보리빛 매끈한 몸으로 물속을 나풀나풀 떠다녀요." },
-    { id: "crab", cat: "animal", name: "게", aliases: [], img: "../assets/animal_crab.jpg", chosung: "ㄱ", group: "바다·물가 생물", tags: "#코랄레드점프수트 #손으로집는제스처 #옆걸음", sentenceHint: "새빨간 옷을 입고 옆으로 사뿐사뿐 걸어가요." },
+    { id: "crab", cat: "animal", name: "게", aliases: ["꽃게"], voiceAliases: ["개"], img: "../assets/animal_crab.jpg", chosung: "ㄱ", group: "바다·물가 생물", tags: "#코랄레드점프수트 #손으로집는제스처 #옆걸음", sentenceHint: "새빨간 옷을 입고 옆으로 사뿐사뿐 걸어가요." },
     { id: "butterfly", cat: "animal", name: "나비", aliases: [], img: "../assets/animal_butterfly.jpg", chosung: "ㄴㅂ", group: "곤충", tags: "#파스텔날개소매 #시어오간자 #가벼운회전", sentenceHint: "파스텔 날개 같은 소매를 펼쳐 가볍게 회전해요." },
     { id: "bee", cat: "animal", name: "벌", aliases: ["꿀벌"], img: "../assets/animal_bee.jpg", chosung: "ㅂ", group: "곤충", tags: "#노랑검정줄무늬 #허니콤보케 #부지런한걸음", sentenceHint: "노랑과 검정 줄무늬 옷을 입고 부지런히 날아다녀요." },
     { id: "hedgehog", cat: "animal", name: "고슴도치", aliases: [], img: "../assets/animal_hedgehog.jpg", chosung: "ㄱㅅㄷㅊ", group: "반려동물·작은 포유류", tags: "#뾰족가시털코트 #웅크린수줍 #짧은가시머리", sentenceHint: "가시처럼 뾰족한 갈색 털옷을 입고 몸을 웅크려요." },
@@ -1607,6 +1607,12 @@ body {
     return arr.map(normalize).filter(function(x) { return !!x; });
   }
 
+  // Voice-only aliases (e.g. STT hearing "게" as "개"). Used ONLY by the microphone path, never by typing.
+  function voiceTargetsOf(item) {
+    var arr = [item.name].concat(item.aliases || []).concat(item.voiceAliases || []);
+    return arr.map(normalize).filter(function(x) { return !!x; });
+  }
+
   // Sentence particles / filler words stripped for VOICE matching only (never for typing).
   var VOICE_PREFIXES = ["정답은", "정답이", "정답", "답은", "이거", "그거", "저거", "이건", "그건", "저건", "이게", "그게", "저게", "혹시", "아마", "문제는"];
   var VOICE_ENDINGS = ["이에요", "예요", "이요", "이야", "인가요", "인듯", "입니다", "인가", "이지", "이네", "야", "네", "정답"];
@@ -1640,7 +1646,9 @@ body {
   }
 
   // Strict voice match: exact equality only (whole utterance minus fillers, or an exact token). NEVER substring.
-  function voiceMatchesTarget(raw, targets) {
+  // Second argument: a quiz item (name + aliases + voiceAliases) or a plain normalized target array.
+  function voiceMatchesTarget(raw, targetsOrItem) {
+    var targets = Array.isArray(targetsOrItem) ? targetsOrItem : voiceTargetsOf(targetsOrItem);
     var text = String(raw || "");
     var whole = normalize(text);
     if (whole && (targets.indexOf(whole) !== -1 || targets.indexOf(stripVoiceContext(whole)) !== -1)) return true;
@@ -1660,9 +1668,8 @@ body {
   }
 
   function findMatch(texts, item) {
-    var targets = targetsOf(item);
     for (var i = 0; i < texts.length; i++) {
-      if (voiceMatchesTarget(texts[i], targets)) return String(texts[i]).trim();
+      if (voiceMatchesTarget(texts[i], item)) return String(texts[i]).trim();
     }
     return null;
   }
@@ -2146,6 +2153,7 @@ body {
     matchesTyped: matchesTyped,
     voiceMatchesTarget: voiceMatchesTarget,
     targetsOf: targetsOf,
+    voiceTargetsOf: voiceTargetsOf,
     findVoiceAction: findVoiceAction,
     showSentenceHint: showSentenceHint,
     showHintAuto: showHintAuto,
